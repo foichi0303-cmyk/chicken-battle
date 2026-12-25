@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <title>ジョブチェン｜極上・和栗のモンブラン爆売れシミュレーション</title>
+  <style>
+    :root {
+      --konbini-orange: #F58220;
+      --konbini-green: #008060;
+      --konbini-red: #ED1C24;
+      --bg-cream: #F6F1E9;
+      --card-white: #FFFFFF;
+      --ink-dark: #221E1C;
+      --ink-muted: #685F58;
+
+      /* 4路線のカラー */
+      --c-chestnut: #9A3412;
+      --c-chestnut-bg: #FFF4ED;
+      --c-craft: #2563EB;
+      --c-craft-bg: #EFF6FF;
+      --c-buzz: #DB2777;
+      --c-buzz-bg: #FDF2F8;
+      --c-heart: #008060;
+      --c-heart-bg: #ECFDF5;
+      --c-curve: #7C3AED;
+      --c-curve-bg: #F5F3FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background: radial-gradient(circle at top, #1F2937 0%, #090D16 100%);
+      color: var(--ink-dark);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    }
+
+    /* スマホ縦画面シェル（100dvh完全固定） */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-cream);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    /* コンビニ3色ストライプ */
+    .konbini-stripe {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .konbini-stripe .s-orange { height: 4px; background: var(--konbini-orange); }
+    .konbini-stripe .s-green  { height: 4px; background: var(--konbini-green); }
+    .konbini-stripe .s-red    { height: 3px; background: var(--konbini-red); }
+
+    /* メイン3分割コンテナ（上部約42% / 中部約24% / 下部約34%） */
+    .main-thirds {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 4.2fr 2.4fr 3.4fr;
+      overflow: hidden;
+    }
+
+    /* ===== 上部（1/3）：横長テレビモニター風ステージ ===== */
+    .tv-section {
+      min-height: 0;
+      height: 100%;
+      padding: 5px 8px 5px;
+      background: linear-gradient(180deg, #E3EEFC 0%, #C8DBF4 100%);
+      display: flex;
+      flex-direction: column;
+      border-bottom: 2px solid #93B4DC;
+      overflow: hidden;
+    }
+
+    /* テレビ本体ベゼル */
+    .tv-bezel {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #EAF4FF;
+      border: 3px solid #2B4168;
+      border-radius: 14px;
+      box-shadow:
+        inset 0 0 12px rgba(255,255,255,0.6),
+        0 4px 12px rgba(20, 40, 80, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* テレビ画面内：上部番組バー＆期待値ゲージ */
+    .tv-overlay-top {
+      background: linear-gradient(180deg, rgba(16, 44, 96, 0.94) 0%, rgba(24, 62, 128, 0.86) 100%);
+      padding: 5px 8px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-bottom: 2px solid #FACC15;
+      z-index: 5;
+      flex-shrink: 0;
+    }
+
+    .tv-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tv-left-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .onair-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--konbini-red);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .onair-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff;
+      animation: blinkDot 1s ease-in-out infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .turn-pill {
+      background: rgba(255,255,255,0.15);
+      color: #F8FAFC;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sound-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-radius: 6px;
+      width: 24px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    /* 右上ジョブチェン風ロゴ */
+    .tv-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #FEF08A;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+      letter-spacing: 0.04em;
+      transform: skewX(-6deg);
+    }
+    .tv-logo-badge span { transform: skewX(6deg); display: inline-block; }
+
+    /* 期待値ゲージ（色変化＆レインボー発光） */
+    .hype-bar-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hype-title {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #E2E8F0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .fever-tag {
+      display: none;
+      background: linear-gradient(90deg, #EC4899, #F59E0B, #22C55E);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      animation: pulseTiny 0.55s infinite;
+    }
+    .fever-tag.show { display: inline-block; }
+    @keyframes pulseTiny {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .hype-track {
+      position: relative;
+      flex: 1;
+      height: 11px;
+      background: #1E293B;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      overflow: hidden;
+    }
+    .hype-mark-pass, .hype-mark-full {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      z-index: 2;
+    }
+    .hype-mark-pass { left: 53%; background: rgba(255,255,255,0.45); }
+    .hype-mark-full { left: 80%; background: rgba(253,224,71,0.9); }
+
+    .hype-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+    }
+    .hype-fill.lv-low {
+      background: linear-gradient(90deg, #64748B 0%, #3B82F6 100%);
+    }
+    .hype-fill.lv-mid {
+      background: linear-gradient(90deg, #FACC15 0%, #F97316 100%);
+      box-shadow: 0 0 8px rgba(249, 115, 22, 0.55);
+    }
+    .hype-fill.lv-high {
+      background: linear-gradient(90deg, #EF4444 0%, #F59E0B 100%);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+    }
+    .hype-fill.lv-fever {
+      background: linear-gradient(90deg, #FF3B30, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE, #FF3B30);
+      background-size: 200% 100%;
+      animation: rainbowFlow 1.4s linear infinite;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.95);
+    }
+    @keyframes rainbowFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .hype-num {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FDE047;
+      min-width: 40px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ===== テレビ画面中央：明るく華やかなゴールデンタイム・スタジオセット ===== */
+    .tv-stage-viewport {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      background: linear-gradient(180deg, #D9ECFF 0%, #F4F9FF 62%, #E2EEFB 100%);
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 1fr;
+      align-items: end;
+      padding: 4px 8px 4px;
+      overflow: hidden;
+      transition: filter 0.3s ease;
+    }
+
+    /* スタジオ背景SVG */
+    .studio-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* プラス評価時のゴールド／ピンク華やか発光オーバーレイ */
+    .studio-fx-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .tv-stage-viewport.stage-bright .studio-fx-overlay {
+      opacity: 1;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(254, 240, 138, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 75% 25%, rgba(244, 114, 182, 0.38) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(253, 224, 71, 0.42) 0%, transparent 65%);
+      animation: stageSparklePulse 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes stageSparklePulse {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.18); }
+    }
+
+    /* マイナス評価時の暗転＆赤フラッシュオーバーレイ */
+    .tv-stage-viewport.stage-dim .studio-fx-overlay {
+      opacity: 1;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(15, 23, 42, 0.38) 0%, rgba(15, 23, 42, 0.68) 70%, rgba(220, 38, 38, 0.55) 100%);
+      box-shadow: inset 0 0 24px rgba(239, 68, 68, 0.85);
+    }
+
+    /* 手前の明るいジャッジテーブル（白・木目・ゴールド縁取り） */
+    .judge-counter {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F3E4CE 55%, #E4CFAF 100%);
+      border-top: 2.5px solid #F59E0B;
+      box-shadow: 0 -2px 8px rgba(30, 58, 138, 0.16);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .judge-counter::after {
+      content: "";
+      position: absolute;
+      inset: 2px 10px auto 10px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+      border-radius: 999px;
+    }
+
+    /* キャラクター共通 */
+    .actor-col {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      height: 100%;
+    }
+
+    .actor-bubble {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink-dark);
+      font-size: clamp(12px, 1.75dvh, 14px);
+      font-weight: 900;
+      line-height: 1.25;
+      padding: 5px 9px;
+      border-radius: 12px;
+      border: 2px solid #F59E0B;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.28);
+      text-align: center;
+      max-width: 142px;
+      white-space: normal;
+      word-break: keep-all;
+      position: relative;
+      z-index: 4;
+      animation: popBubble 0.28s ease;
+    }
+    .actor-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 9px;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.98);
+      border-right: 2px solid #F59E0B;
+      border-bottom: 2px solid #F59E0B;
+    }
+    @keyframes popBubble {
+      0% { transform: scale(0.75) translateY(4px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .actor-figure {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s ease;
+    }
+    .actor-figure.bounce {
+      animation: actorBounce 0.45s ease;
+    }
+    @keyframes actorBounce {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-7px); }
+    }
+    .actor-figure.shake {
+      animation: actorShake 0.35s ease;
+    }
+    @keyframes actorShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* マイナス時の赤い画面フラッシュ演出 */
+    .tv-bezel.damage-flash {
+      animation: damageBorderFlash 0.55s ease;
+    }
+    @keyframes damageBorderFlash {
+      0%, 100% { border-color: #374151; box-shadow: inset 0 0 18px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.45); }
+      20%, 60% { border-color: #EF4444; box-shadow: inset 0 0 28px rgba(239, 68, 68, 0.72), 0 0 18px rgba(239, 68, 68, 0.75); }
+    }
+    .hype-track.damage-flash {
+      animation: trackShake 0.4s ease;
+      border-color: #EF4444;
+    }
+    @keyframes trackShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .actor-svg {
+      width: clamp(68px, 11.5dvh, 96px);
+      height: clamp(68px, 11.5dvh, 96px);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
+    }
+
+    .actor-nameplate {
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #fff;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .actor-nameplate.chef { background: #B45309; border: 1px solid #FDE047; }
+    .actor-nameplate.dev  { background: var(--konbini-green); border: 1px solid #86EFAC; }
+
+    /* 中央：極上・和栗のモンブラン台座 */
+    .center-dish-col {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      padding-bottom: 2px;
+    }
+
+    .dish-plate {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dish-sparkle {
+      position: absolute;
+      top: -12px;
+      font-size: 13px;
+      animation: sparkleFloat 1.5s ease-in-out infinite;
+    }
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.7; }
+      50% { transform: translateY(-4px) scale(1.15); opacity: 1; }
+    }
+
+    .montblanc-art {
+      position: relative;
+      width: clamp(50px, 7.8dvh, 66px);
+      height: clamp(42px, 6.4dvh, 54px);
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 4px 7px rgba(0,0,0,0.42));
+    }
+    .montblanc-art.lg { width: 66px; height: 54px; }
+    .mb-saucer {
+      position: absolute;
+      bottom: -5px;
+      width: 118%;
+      height: 11px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+    }
+    .mb-base {
+      position: absolute;
+      bottom: 1px;
+      width: 90%;
+      height: 22%;
+      background: linear-gradient(180deg, #E7C48B 0%, #C79652 100%);
+      border-radius: 4px 4px 8px 8px;
+    }
+    .mb-dome {
+      position: absolute;
+      bottom: 16%;
+      width: 82%;
+      height: 68%;
+      border-radius: 50% 50% 24% 24% / 74% 74% 26% 26%;
+      background:
+        repeating-linear-gradient(
+          -12deg,
+          rgba(255, 224, 178, 0.42) 0 2px,
+          rgba(120, 62, 22, 0.44) 2px 4.5px
+        ),
+        linear-gradient(155deg, #D99B58 0%, #A9662B 55%, #763E12 100%);
+      box-shadow: inset 0 3px 5px rgba(255,235,205,0.48), inset 0 -4px 6px rgba(62,28,5,0.5);
+    }
+    .mb-chestnut {
+      position: absolute;
+      top: 2%;
+      width: 34%;
+      height: 30%;
+      border-radius: 50% 50% 45% 45%;
+      background: radial-gradient(circle at 35% 30%, #B45309 0%, #78350F 65%, #451A03 100%);
+    }
+    .mb-chestnut::after {
+      content: "";
+      position: absolute;
+      top: 18%;
+      right: 16%;
+      width: 26%;
+      height: 26%;
+      background: #FDE047;
+      border-radius: 2px;
+      transform: rotate(22deg);
+      box-shadow: 0 0 4px rgba(253, 224, 71, 0.95);
+    }
+
+    .dish-label {
+      margin-top: 5px;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #7C2D12;
+      background: rgba(255, 253, 245, 0.95);
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      white-space: nowrap;
+    }
+
+    /* リアクションポップ（テレビ中央にドカンと出る） */
+    .reaction-toast {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(15, 23, 42, 0.95);
+      border: 2.5px solid #FACC15;
+      color: #fff;
+      border-radius: 13px;
+      padding: 8px 13px;
+      text-align: center;
+      z-index: 20;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+      max-width: 90%;
+    }
+    .reaction-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .reaction-toast.good { border-color: #4ADE80; }
+    .reaction-toast.synergy { border-color: #FACC15; background: linear-gradient(135deg, #311B09, #581C87); }
+    .reaction-toast.bad { border-color: #F87171; }
+    .rt-delta { font-size: 16px; font-weight: 900; color: #FDE047; }
+    .reaction-toast.bad .rt-delta { color: #FCA5A5; }
+    .rt-msg { font-size: 11px; font-weight: 800; margin-top: 2px; line-height: 1.3; }
+
+    /* ===== 真ん中（1/3）：質問・セリフ枠（上下左右中央揃えで見やすく配置） ===== */
+    .question-section {
+      min-height: 0;
+      height: 100%;
+      padding: 7px 9px 7px;
+      background: linear-gradient(180deg, #162038 0%, #0D1426 100%);
+      border-top: 3px solid var(--konbini-orange);
+      border-bottom: 3px solid var(--konbini-orange);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tv-subtitle-box {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      border-radius: 13px;
+      padding: 8px 12px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .subtitle-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #FDE047;
+      flex-shrink: 0;
+    }
+    .subtitle-text {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(14.5px, 2.1dvh, 17.5px);
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+      padding: 1px 4px;
+      overflow: hidden;
+    }
+
+    .sns-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+    .sns-pill {
+      background: #0EA5E9;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* 店舗ライブ中継ストリップ（期待値ゲージ直下に一体化・大行列⇔閑古鳥） */
+    .store-live-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #F8FAFC 0%, #E2E8F0 100%);
+      border-radius: 7px;
+      padding: 2px 6px;
+      border: 1.5px solid #94A3B8;
+      overflow: hidden;
+      flex-shrink: 0;
+      min-height: 24px;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .store-live-strip.st-dead {
+      background: linear-gradient(90deg, #334155 0%, #1E293B 100%);
+      border-color: #64748B;
+    }
+    .store-live-strip.st-warm {
+      background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #F59E0B;
+    }
+    .store-live-strip.st-crowd {
+      background: linear-gradient(90deg, #FFF7ED 0%, #FFEDD5 100%);
+      border-color: #EA580C;
+      box-shadow: 0 0 8px rgba(234, 88, 12, 0.35);
+    }
+    .store-live-strip.st-panic {
+      background: linear-gradient(90deg, #FEF08A 0%, #FDE047 50%, #FDBA74 100%);
+      border-color: #EF4444;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+    }
+
+    /* ミニコンビニ店舗アイコン（3色ストライプ屋根） */
+    .mini-konbini {
+      position: relative;
+      width: 24px;
+      height: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid #64748B;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mini-konbini .mk-roof {
+      display: flex;
+      flex-direction: column;
+      height: 6px;
+    }
+    .mini-konbini .mk-roof i:nth-child(1) { flex: 1; background: var(--konbini-orange); }
+    .mini-konbini .mk-roof i:nth-child(2) { flex: 1; background: var(--konbini-green); }
+    .mini-konbini .mk-roof i:nth-child(3) { flex: 1; background: var(--konbini-red); }
+    .mini-konbini .mk-door {
+      flex: 1;
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 100%);
+      margin: 1px 4px 0;
+      border-radius: 1px 1px 0 0;
+    }
+    .store-live-strip.st-dead .mini-konbini .mk-door {
+      background: #475569;
+    }
+
+    .store-crowd-track {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 13px;
+      line-height: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .crowd-person {
+      display: inline-block;
+      animation: queueBob 0.7s ease-in-out infinite alternate;
+    }
+    .crowd-person:nth-child(even) { animation-delay: 0.25s; }
+    @keyframes queueBob {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-2.5px); }
+    }
+    .kankodori-bird {
+      display: inline-block;
+      font-size: 13px;
+      animation: flyAcross 2.4s linear infinite;
+    }
+    .dead-leaf {
+      display: inline-block;
+      font-size: 11px;
+      opacity: 0.85;
+      animation: leafDrift 2s ease-in-out infinite;
+    }
+    @keyframes flyAcross {
+      0% { transform: translateX(0) translateY(0); }
+      50% { transform: translateX(18px) translateY(-3px); }
+      100% { transform: translateX(0) translateY(0); }
+    }
+    @keyframes leafDrift {
+      0% { transform: translateX(0) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateX(26px) rotate(120deg); opacity: 0.2; }
+    }
+
+    .store-live-tag {
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #F8FAFC;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .store-live-strip.st-dead .store-live-tag { background: #475569; color: #CBD5E1; }
+    .store-live-strip.st-crowd .store-live-tag { background: #EA580C; color: #fff; }
+    .store-live-strip.st-panic .store-live-tag { background: #DC2626; color: #FEF08A; }
+
+    /* ===== 下部（1/3）：2×2グリッドの4択ボタン（枠いっぱいに均等展開） ===== */
+    .choices-section {
+      min-height: 0;
+      height: 100%;
+      background: var(--bg-cream);
+      padding: 6px 9px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .choices-guide {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--konbini-green);
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    .synergy-status {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--konbini-orange);
+    }
+
+    /* 2列×2行グリッド */
+    .choices-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .choice-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 2px solid #E2D7C8;
+      border-top: 4.5px solid var(--style-color);
+      background: var(--card-white);
+      border-radius: 13px;
+      padding: 6px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #D8CBB8;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      overflow: hidden;
+    }
+    .choice-card:active {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 #D8CBB8;
+      background: var(--style-bg);
+    }
+    .choice-card.is-picked {
+      border-color: var(--style-color);
+      background: var(--style-bg);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.75), 0 1px 0 var(--style-color);
+      transform: translateY(2px);
+    }
+    .choice-card:disabled:not(.is-picked) {
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    /* 変化球カードに特別バッジ */
+    .curve-badge {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      background: linear-gradient(90deg, #7C3AED, #EC4899);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1.5px 5px;
+      border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(124, 58, 237, 0.35);
+    }
+
+    .choice-top-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+    }
+    .choice-emoji {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--style-bg);
+      border: 1.5px solid var(--style-color);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .choice-style-lbl {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--style-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .choice-main-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      line-height: 1.28;
+      margin-top: 3px;
+    }
+
+    .choice-sub-hint {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    /* ===== モーダル（タイトル・ジャッジ・結果） ===== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 14, 26, 0.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      transition: opacity 0.22s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      width: 100%;
+      max-height: 100%;
+      background: var(--card-white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      border: 2px solid #EFE5D8;
+    }
+
+    .modal-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .tv-hero {
+      text-align: center;
+      background: linear-gradient(155deg, #271B12 0%, #141C33 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 12px 13px;
+      border: 2px solid #FACC15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .tv-hero-kicker {
+      display: inline-block;
+      background: var(--konbini-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tv-hero-title {
+      margin: 0;
+      font-size: 18.5px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+    .tv-hero-title span { color: #FDE047; font-size: 21px; }
+    .tv-hero-product {
+      font-size: 11px;
+      font-weight: 900;
+      color: #FDE68A;
+      background: rgba(255,255,255,0.1);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .simple-howto {
+      background: #FAF6F0;
+      border: 1.5px solid #E6DCCE;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .simple-howto strong { color: var(--c-chestnut); }
+
+    /* ジャッジ演出 */
+    .judge-dramatic-card {
+      width: 100%;
+      background: linear-gradient(160deg, #1E2947 0%, #0F172A 100%);
+      border: 2px solid #FACC15;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+    .judge-dramatic-title { font-size: 17px; font-weight: 900; color: #FDE047; margin-bottom: 12px; }
+    .judge-cards-reveal {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .j-plate {
+      height: 54px;
+      border-radius: 8px;
+      background: #334155;
+      border: 2px solid #64748B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #94A3B8;
+      transform: scale(0.92);
+      transition: all 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .j-plate.pass {
+      background: linear-gradient(180deg, #22C55E, #15803D);
+      border-color: #86EFAC;
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+    }
+    .j-plate.fail {
+      background: linear-gradient(180deg, #EF4444, #B91C1C);
+      border-color: #FCA5A5;
+      color: #fff;
+      transform: scale(1);
+    }
+    .judge-sub { font-size: 12px; font-weight: 800; color: #CBD5E1; }
+
+    /* 結果画面 */
+    .verdict-banner {
+      text-align: center;
+      border-radius: 14px;
+      padding: 10px;
+      color: #fff;
+      border: 2px solid #FACC15;
+    }
+    .verdict-banner.full-pass { background: linear-gradient(135deg, #B45309 0%, #EA580C 52%, #D97706 100%); border-color: #FEF08A; }
+    .verdict-banner.pass      { background: linear-gradient(135deg, #008060 0%, #16A34A 100%); border-color: #86EFAC; }
+    .verdict-banner.fail      { background: linear-gradient(135deg, #475569 0%, #1E293B 100%); border-color: #94A3B8; }
+    .verdict-kicker { font-size: 10.5px; font-weight: 900; opacity: 0.94; }
+    .verdict-main { font-size: 22px; font-weight: 900; margin: 2px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.28); }
+    .verdict-votes { font-size: 12px; letter-spacing: 2px; }
+
+    .sales-box {
+      background: #FAF6F0;
+      border: 2px solid #E8DFD3;
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 8px;
+    }
+    .sales-label { font-size: 10px; font-weight: 900; color: var(--ink-muted); }
+    .sales-amount { font-size: 24px; font-weight: 900; color: var(--konbini-orange); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .sales-sub { font-size: 9.5px; font-weight: 800; color: var(--ink-muted); margin-top: 2px; }
+    .rank-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
+      flex-shrink: 0;
+    }
+    .rank-circle .rk-lbl { font-size: 8.5px; font-weight: 900; line-height: 1; }
+    .rank-circle .rk-val { font-size: 24px; font-weight: 900; line-height: 1.05; }
+
+    .result-comment-box {
+      background: #FFFDF9;
+      border: 1.5px solid #EAE0D2;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rc-synergy { font-size: 10.5px; font-weight: 900; color: var(--konbini-green); }
+    .rc-quote { font-size: 11.5px; font-weight: 800; color: var(--ink-dark); line-height: 1.4; }
+
+    .cta-stack { display: flex; flex-direction: column; gap: 7px; }
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #FF9436 0%, var(--konbini-orange) 100%);
+      box-shadow: 0 4px 0 #C4600C, 0 6px 14px rgba(245, 130, 32, 0.32);
+      cursor: pointer;
+    }
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #C4600C; }
+
+    .share-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; }
+    .share-btn {
+      width: 100%;
+      border: 2px solid var(--konbini-green);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--konbini-green);
+      background: #ECFDF5;
+      box-shadow: 0 2px 0 #A7F3D0;
+      cursor: pointer;
+    }
+    .share-btn:active { transform: translateY(2px); box-shadow: none; }
+    .line-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      background: #06C755;
+      box-shadow: 0 2px 0 #049C43;
+      cursor: pointer;
+    }
+    .line-btn:active { transform: translateY(2px); box-shadow: none; }
+    .share-feedback { font-size: 10.5px; font-weight: 800; color: var(--konbini-green); text-align: center; min-height: 15px; }
+
+    /* 小画面（iPhone SE 667px等）調整 */
+    @media (max-height: 690px) {
+      .tv-section { padding: 4px 7px 4px; }
+      .question-section { padding: 5px 8px; }
+      .tv-subtitle-box { padding: 6px 9px 5px; gap: 4px; }
+      .subtitle-text { font-size: 15px; line-height: 1.38; }
+      .choices-section { padding: 5px 7px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 3px; }
+      .choices-grid { gap: 5px; }
+      .choice-card { padding: 4px 6px 4px; }
+      .choice-emoji { width: 22px; height: 22px; font-size: 13px; }
+      .choice-main-text { font-size: 11px; line-height: 1.2; }
+      .choice-sub-hint { font-size: 8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- コンビニ3色ストライプ -->
+    <div class="konbini-stripe">
+      <div class="s-orange"></div>
+      <div class="s-green"></div>
+      <div class="s-red"></div>
+    </div>
+
+    <!-- メイン3等分エリア（上1/3：スタジオ / 中1/3：質問 / 下1/3：4択） -->
+    <div class="main-thirds">
+      <!-- ===== 上部（1/3）：横向きテレビ番組ステージ ===== -->
+      <section class="tv-section" aria-label="ジョブチェン放送画面">
+      <div class="tv-bezel" id="tvBezel">
+        <!-- テレビ上部オーバーレイ（番組ロゴ＆期待値ゲージ） -->
+        <div class="tv-overlay-top">
+          <div class="tv-bar-row">
+            <div class="tv-left-meta">
+              <span class="onair-pill"><span class="onair-dot"></span>ON AIR</span>
+              <span class="turn-pill" id="turnBadge">1 / 5</span>
+              <button class="sound-btn" id="soundToggle" type="button" aria-label="サウンド切替">🔊</button>
+            </div>
+            <div class="tv-logo-badge"><span>📺 ジョブチェン</span></div>
+          </div>
+
+          <div class="hype-bar-box">
+            <span class="hype-title">
+              期待値
+              <span class="fever-tag" id="feverTag">FEVER!!</span>
+            </span>
+            <div class="hype-track" id="hypeTrack">
+              <span class="hype-mark-pass" title="合格ライン"></span>
+              <span class="hype-mark-full" title="満場一致ライン"></span>
+              <div class="hype-fill lv-low" id="hypeFill" style="width: 24%;"></div>
+            </div>
+            <span class="hype-num" id="hypeVal">32%</span>
+          </div>
+
+          <!-- 期待値と連動するコンビニ店舗ライブ中継（行列⇔閑古鳥） -->
+          <div class="store-live-strip" id="storeLiveStrip">
+            <div class="mini-konbini" aria-hidden="true">
+              <div class="mk-roof"><i></i><i></i><i></i></div>
+              <div class="mk-door"></div>
+            </div>
+            <div class="store-crowd-track" id="storeCrowdTrack"></div>
+            <span class="store-live-tag" id="storeLiveTag">店舗前：まばら</span>
+          </div>
+        </div>
+
+        <!-- テレビ中央：明るいゴールデンタイム・スタジオセット（左＝開発者 vs 右＝超一流パティシエ） -->
+        <div class="tv-stage-viewport" id="tvStageViewport">
+          <!-- スタジオセット背景SVG（吊り照明・曲線アーチ・ロイヤルブルー審査員パネル・ツヤ床） -->
+          <svg class="studio-bg-svg" viewBox="0 0 420 175" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="studioWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#CBE4FF"/>
+                <stop offset="55%" stop-color="#EEF6FF"/>
+                <stop offset="100%" stop-color="#D4E8FF"/>
+              </linearGradient>
+              <linearGradient id="studioFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="50%" stop-color="#DBEAFE"/>
+                <stop offset="100%" stop-color="#BFDBFE"/>
+              </linearGradient>
+              <linearGradient id="chefPanel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E40AF"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+              <linearGradient id="devPanel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#DBEAFE"/>
+              </linearGradient>
+              <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="50%" stop-color="#FEF08A"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="spotBeam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 明るい壁＆ツヤ床 -->
+            <rect width="420" height="128" fill="url(#studioWall)"/>
+            <rect y="128" width="420" height="47" fill="url(#studioFloor)"/>
+            <!-- 床の光沢反射ライン -->
+            <ellipse cx="210" cy="144" rx="150" ry="12" fill="#FFFFFF" opacity="0.72"/>
+
+            <!-- 背面の大きな曲線アーチセット -->
+            <path d="M22 128 C22 28, 398 28, 398 128" fill="#FFFFFF" opacity="0.72" stroke="url(#goldLine)" stroke-width="3.5"/>
+            <path d="M58 128 C58 50, 362 50, 362 128" fill="none" stroke="#60A5FA" stroke-width="2.5" opacity="0.65"/>
+            <path d="M105 128 C105 72, 315 72, 315 128" fill="#FFFBEB" opacity="0.65" stroke="#FACC15" stroke-width="2"/>
+
+            <!-- 左側（開発担当背後）：明るい白×ライトブルーパネル -->
+            <rect x="14" y="34" width="122" height="96" rx="14" fill="url(#devPanel)" stroke="#93C5FD" stroke-width="2" opacity="0.92"/>
+            <line x1="22" y1="46" x2="128" y2="46" stroke="#F58220" stroke-width="2.5" opacity="0.8"/>
+            <line x1="22" y1="50" x2="128" y2="50" stroke="#008060" stroke-width="2.5" opacity="0.8"/>
+
+            <!-- 右側（白コックコートのパティシエ背後）：濃いロイヤルブルー＋ゴールド縁の審査員パネル（視認性確保） -->
+            <rect x="284" y="34" width="122" height="96" rx="14" fill="url(#chefPanel)" stroke="url(#goldLine)" stroke-width="2.8"/>
+            <path d="M294 46 L396 46" stroke="#FDE047" stroke-width="1.5" opacity="0.75"/>
+            <circle cx="304" cy="40" r="2.2" fill="#FEF08A"/>
+            <circle cx="345" cy="40" r="2.2" fill="#FEF08A"/>
+            <circle cx="386" cy="40" r="2.2" fill="#FEF08A"/>
+
+            <!-- 中央スポットライトビーム -->
+            <polygon points="182,12 238,12 276,145 144,145" fill="url(#spotBeam)"/>
+
+            <!-- 上部吊り照明トラス＆丸い照明ドット -->
+            <rect x="0" y="0" width="420" height="12" fill="#334155" opacity="0.85"/>
+            <line x1="0" y1="12" x2="420" y2="12" stroke="#94A3B8" stroke-width="1.5"/>
+            <circle cx="42"  cy="9" r="4.5" fill="#FEF9C3" stroke="#F59E0B" stroke-width="1.2"/>
+            <circle cx="110" cy="9" r="4.5" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+            <circle cx="176" cy="9" r="5"   fill="#FEF08A" stroke="#F59E0B" stroke-width="1.4"/>
+            <circle cx="244" cy="9" r="5"   fill="#FEF08A" stroke="#F59E0B" stroke-width="1.4"/>
+            <circle cx="310" cy="9" r="4.5" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.2"/>
+            <circle cx="378" cy="9" r="4.5" fill="#FEF9C3" stroke="#F59E0B" stroke-width="1.2"/>
+          </svg>
+
+          <!-- リアクション照明オーバーレイ（プラス時キラキラ／マイナス時暗転＆赤） -->
+          <div class="studio-fx-overlay"></div>
+
+          <!-- 手前の明るいジャッジテーブル（白・木目・ゴールド縁） -->
+          <div class="judge-counter"></div>
+          <!-- 左：開発担当者（コンビニ社員風・右向き） -->
+          <div class="actor-col">
+            <div class="actor-bubble" id="devBubble">渾身の自信作です！</div>
+            <div class="actor-figure" id="devFigure">
+              <svg class="actor-svg" viewBox="0 0 96 96" aria-hidden="true">
+                <!-- 髪（短髪・少し右向き） -->
+                <path d="M27 36 C26 16, 65 14, 66 34 C66 40, 62 43, 60 40 C58 28, 38 25, 31 37 Z" fill="#1E293B"/>
+                <!-- 左耳 -->
+                <ellipse cx="29" cy="44" rx="3.2" ry="4.5" fill="#F6CCA6"/>
+                <!-- 首 -->
+                <rect x="40" y="54" width="12" height="10" rx="4" fill="#F2C094"/>
+                <!-- 顔輪郭 -->
+                <path d="M31 35 C31 24, 63 24, 63 39 C63 51, 55 58, 47 58 C37 58, 31 50, 31 35 Z" fill="#FDE1C3"/>
+                <!-- 前髪 -->
+                <path d="M30 33 C36 22, 57 22, 64 32 C58 27, 41 26, 30 33 Z" fill="#1E293B"/>
+                <!-- スーツ胴体 -->
+                <path d="M18 92 C19 69, 32 62, 46 62 C61 62, 74 69, 75 92 Z" fill="#1E3A5F"/>
+                <!-- 白シャツVゾーン -->
+                <path d="M38 62 L48 79 L56 62 Z" fill="#FFFFFF"/>
+                <!-- ネクタイ（オレンジ） -->
+                <path d="M46 63 L50 63 L51 77 L48 81 L45 77 Z" fill="#F58220"/>
+                <!-- コンビニ3色社章＆名札 -->
+                <rect x="26" y="72" width="11" height="6" rx="1.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+                <rect x="27" y="73" width="9" height="1.4" fill="#F58220"/>
+                <rect x="27" y="74.6" width="9" height="1.4" fill="#008060"/>
+                <rect x="27" y="76.2" width="9" height="1.2" fill="#ED1C24"/>
+                <!-- 腕ポーズ（JSで切替） -->
+                <g id="devPose">
+                  <path d="M62 72 Q72 70 76 62" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round" fill="none"/>
+                  <circle cx="77" cy="60" r="4.5" fill="#FDE1C3"/>
+                </g>
+                <!-- 表情（JSで切替・右向き視線） -->
+                <g id="devFace"></g>
+              </svg>
+            </div>
+            <span class="actor-nameplate dev">コンビニ開発担当</span>
+          </div>
+
+          <!-- 中央：極上・和栗のモンブラン -->
+          <div class="center-dish-col">
+            <div class="dish-plate">
+              <span class="dish-sparkle" id="dishSparkle">✨</span>
+              <div class="montblanc-art">
+                <div class="mb-saucer"></div>
+                <div class="mb-base"></div>
+                <div class="mb-dome"></div>
+                <div class="mb-chestnut"></div>
+              </div>
+            </div>
+            <span class="dish-label">極上・和栗モンブラン</span>
+          </div>
+
+          <!-- 右：超一流パティシエ（審査員・左向き・腕組み＆コック帽） -->
+          <div class="actor-col">
+            <div class="actor-bubble" id="chefBubble">ふむ、お手並み拝見…</div>
+            <div class="actor-figure" id="chefFigure">
+              <svg class="actor-svg" viewBox="0 0 96 96" aria-hidden="true">
+                <!-- 立派なコック帽（トークブランシュ） -->
+                <path d="M28 28 C21 15, 32 5, 43 9 C48 4, 58 4, 62 10 C72 8, 76 19, 68 28 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+                <line x1="39" y1="13" x2="39" y2="25" stroke="#E2E8F0" stroke-width="1.5"/>
+                <line x1="49" y1="11" x2="49" y2="25" stroke="#E2E8F0" stroke-width="1.5"/>
+                <line x1="59" y1="13" x2="59" y2="25" stroke="#E2E8F0" stroke-width="1.5"/>
+                <rect x="29" y="25" width="38" height="7" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+                <!-- 右耳 -->
+                <ellipse cx="67" cy="45" rx="3.2" ry="4.5" fill="#F2C49B"/>
+                <!-- 首 -->
+                <rect x="44" y="54" width="12" height="10" rx="4" fill="#EBB88C"/>
+                <!-- 髪（ロマンスグレー側面） -->
+                <path d="M62 32 C68 34, 68 44, 64 49 L62 42 Z" fill="#64748B"/>
+                <!-- 顔輪郭（左向き） -->
+                <path d="M33 39 C33 25, 65 25, 65 37 C65 51, 59 58, 49 58 C40 58, 33 51, 33 39 Z" fill="#FAD8B8"/>
+                <!-- 白いコックコート -->
+                <path d="M21 92 C22 69, 34 62, 50 62 C64 62, 76 69, 78 92 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+                <!-- 首元のボルドースカーフ -->
+                <path d="M40 62 L50 72 L60 62 L56 60 L50 66 L44 60 Z" fill="#991B1B"/>
+                <!-- ダブルボタン -->
+                <circle cx="43" cy="75" r="1.6" fill="#64748B"/>
+                <circle cx="53" cy="75" r="1.6" fill="#64748B"/>
+                <circle cx="43" cy="83" r="1.6" fill="#64748B"/>
+                <circle cx="53" cy="83" r="1.6" fill="#64748B"/>
+                <!-- ポーズ（腕組み／顎に手・JSで切替） -->
+                <g id="chefPose">
+                  <path d="M28 79 Q48 74 68 79" stroke="#E2E8F0" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+                  <path d="M28 79 Q48 74 68 79" stroke="#CBD5E1" stroke-width="1.5" fill="none"/>
+                </g>
+                <!-- 表情（JSで切替・左向き視線） -->
+                <g id="chefFace"></g>
+              </svg>
+            </div>
+            <span class="actor-nameplate chef">超一流パティシエ</span>
+          </div>
+
+          <!-- リアクションポップ -->
+          <div class="reaction-toast" id="reactionToast">
+            <div class="rt-delta" id="rtDelta">+20%</div>
+            <div class="rt-msg" id="rtMsg">スタジオ大歓声！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 真ん中：質問・セリフ枠 ===== -->
+    <section class="question-section" aria-label="質問・番組展開">
+      <div class="tv-subtitle-box">
+        <div class="subtitle-head">
+          <span id="sceneTitle">🎤 第1幕：開発担当者のプレゼン</span>
+          <span id="phaseChip" style="color:#94A3B8;">制限時間なし</span>
+        </div>
+        <div class="subtitle-text" id="sceneDesc"></div>
+        <div class="sns-bar">
+          <span class="sns-pill">SNS実況</span>
+          <span id="snsText">#ジョブチェン 待機！コンビニの和栗モンブラン楽しみ〜🌰</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 下部（1/3）：2×2グリッドの4択ボタン ===== -->
+    <main class="choices-section" aria-label="4つの選択肢">
+      <div class="choices-guide">
+        <span>👇 アクションを選ぼう（全5ターン）</span>
+        <span class="synergy-status" id="synergyStatus">🎲 変化球で一発逆転も！</span>
+      </div>
+      <div class="choices-grid" id="choicesGrid"></div>
+    </main>
+    </div>
+
+    <!-- タイトル画面モーダル -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal-card">
+        <div class="konbini-stripe">
+          <div class="s-orange"></div>
+          <div class="s-green"></div>
+          <div class="s-red"></div>
+        </div>
+        <div class="modal-body">
+          <div class="tv-hero">
+            <span class="tv-hero-kicker">📺 大人気ジャッジ企画に出演！</span>
+            <div class="montblanc-art lg" aria-hidden="true">
+              <div class="mb-saucer"></div>
+              <div class="mb-base"></div>
+              <div class="mb-dome"></div>
+              <div class="mb-chestnut"></div>
+            </div>
+            <h1 class="tv-hero-title">テレビ紹介！爆売れシミュレーション<br><span>「ジョブチェン」</span></h1>
+            <div class="tv-hero-product">🌰 挑戦商品：極上・和栗のモンブラン</div>
+          </div>
+
+          <div class="simple-howto">
+            ジョブチェン放送中に<strong>4択を5回選んで</strong>、コンビニモンブランを爆売れさせろ！<br>
+            王道で攻めるか、<strong>変化球（ハイリスク・ハイリターン）</strong>で沸かせるかはあなた次第！
+          </div>
+
+          <button class="primary-btn" id="startBtn" type="button">📺 放送スタート！（全5ターン）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 運命のジャッジ演出モーダル -->
+    <div class="overlay hidden" id="judgeOverlay">
+      <div class="judge-dramatic-card">
+        <div class="judge-dramatic-title">🥁 超一流パティシエ 運命のジャッジ…！！</div>
+        <div class="judge-cards-reveal" id="judgeCardsReveal"></div>
+        <div class="judge-sub" id="judgeSubText">7名のパティシエの札が上がります…！</div>
+      </div>
+    </div>
+
+    <!-- 結果画面モーダル -->
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="modal-card">
+        <div class="konbini-stripe">
+          <div class="s-orange"></div>
+          <div class="s-green"></div>
+          <div class="s-red"></div>
+        </div>
+        <div class="modal-body">
+          <div class="verdict-banner full-pass" id="verdictBanner">
+            <div class="verdict-kicker">🌰 極上・和栗のモンブラン</div>
+            <div class="verdict-main" id="verdictMain">👑 満場一致合格！！</div>
+            <div class="verdict-votes" id="verdictVotes">⭕⭕⭕⭕⭕⭕⭕（7/7）</div>
+          </div>
+
+          <div class="sales-box">
+            <div>
+              <div class="sales-label">🏪 全国コンビニ 最終販売数</div>
+              <div class="sales-amount" id="salesAmount">0万個</div>
+              <div class="sales-sub" id="salesSub">※1個350円換算（累計売上 約0億円）</div>
+            </div>
+            <div class="rank-circle" id="rankCircle">
+              <span class="rk-lbl">RANK</span>
+              <span class="rk-val" id="rankVal">S</span>
+            </div>
+          </div>
+
+          <div class="result-comment-box">
+            <div class="rc-synergy" id="rcSynergy">✨ シナジー評価</div>
+            <div class="rc-quote" id="rcQuote">「専門店顔負けの和栗の香り。脱帽です！」</div>
+          </div>
+
+          <div class="cta-stack">
+            <button class="primary-btn" id="retryBtn" type="button">🔁 もう一度遊ぶ</button>
+            <div class="share-row">
+              <button class="share-btn" id="shareResultBtn" type="button">📤 結果を共有する</button>
+              <button class="line-btn" id="lineShareBtn" type="button">💬 LINEで送る</button>
+            </div>
+            <div class="share-feedback" id="shareFeedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ===== ズーム・スクロール防止 =====
+      document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+
+      // ===== Web Audio API 効果音 =====
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'triangle', vol = 0.12, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      function playGood() {
+        playTone(587.33, 0.08, 'triangle', 0.12, 0);
+        playTone(880, 0.16, 'triangle', 0.13, 0.07);
+      }
+      function playSynergy() {
+        playTone(523.25, 0.08, 'triangle', 0.12, 0);
+        playTone(659.25, 0.08, 'triangle', 0.12, 0.06);
+        playTone(783.99, 0.09, 'triangle', 0.13, 0.12);
+        playTone(1046.5, 0.24, 'sine', 0.15, 0.18);
+      }
+      function playBad() {
+        playTone(250, 0.14, 'sawtooth', 0.09, 0);
+        playTone(190, 0.22, 'sawtooth', 0.09, 0.11);
+      }
+      function playJudgeFlip(isPass) {
+        if (isPass) playTone(740, 0.1, 'triangle', 0.12, 0);
+        else playTone(185, 0.14, 'sawtooth', 0.09, 0);
+      }
+      function playFanfare(isFull) {
+        if (isFull) {
+          playTone(523.25, 0.1, 'triangle', 0.14, 0);
+          playTone(659.25, 0.1, 'triangle', 0.14, 0.09);
+          playTone(783.99, 0.1, 'triangle', 0.14, 0.18);
+          playTone(1046.5, 0.36, 'triangle', 0.16, 0.27);
+        } else {
+          playTone(440, 0.12, 'triangle', 0.12, 0);
+          playTone(554.37, 0.12, 'triangle', 0.12, 0.11);
+          playTone(659.25, 0.26, 'triangle', 0.13, 0.22);
+        }
+      }
+
+      // ===== 4路線＋変化球データ =====
+      const STYLES = {
+        chestnut: { label: '和栗・素材', icon: '🌰', color: 'var(--c-chestnut)', bg: 'var(--c-chestnut-bg)' },
+        craft:    { label: '技術・構造', icon: '🍰', color: 'var(--c-craft)',    bg: 'var(--c-craft-bg)' },
+        buzz:     { label: '映え・バズ', icon: '✨', color: 'var(--c-buzz)',     bg: 'var(--c-buzz-bg)' },
+        heart:    { label: '誠実・裏話', icon: '🤝', color: 'var(--c-heart)',    bg: 'var(--c-heart-bg)' }
+      };
+
+      const JUDGE_AVATARS = ['👨‍🍳', '👩‍🍳', '🧑‍🍳', '👨‍🍳', '👩‍🍳', '🧑‍🍳', '👨‍🍳'];
+
+      // SVG表情パターン（開発者＝右向き／パティシエ＝左向き）
+      const DEV_FACES = {
+        serious: '<path d="M40 37 L46 39" stroke="#1E293B" stroke-width="1.8"/><path d="M58 37 L53 39" stroke="#1E293B" stroke-width="1.8"/><circle cx="44" cy="42" r="2" fill="#1E293B"/><circle cx="55" cy="42" r="2" fill="#1E293B"/><path d="M45 50 Q50 49 55 50" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>',
+        smile:   '<path d="M41 42 Q44 38 47 42" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M52 42 Q55 38 58 42" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M44 48 Q50 55 56 48" stroke="#DC2626" stroke-width="2.2" fill="#FCA5A5" stroke-linecap="round"/>',
+        sweat:   '<path d="M40 39 L46 37" stroke="#1E293B" stroke-width="1.6"/><path d="M58 39 L53 37" stroke="#1E293B" stroke-width="1.6"/><circle cx="44" cy="42" r="2" fill="#1E293B"/><circle cx="55" cy="42" r="2" fill="#1E293B"/><path d="M46 51 Q50 48 54 51" stroke="#1E293B" stroke-width="2" fill="none"/><path d="M35 34 Q38 39 35 42 Q32 39 35 34 Z" fill="#38BDF8"/>',
+        shock:   '<rect x="31" y="25" width="32" height="10" rx="5" fill="#1E3A8A" opacity="0.28"/><circle cx="44" cy="42" r="2.6" fill="#fff" stroke="#1E293B" stroke-width="1.5"/><circle cx="44" cy="42" r="1" fill="#1E293B"/><circle cx="55" cy="42" r="2.6" fill="#fff" stroke="#1E293B" stroke-width="1.5"/><circle cx="55" cy="42" r="1" fill="#1E293B"/><path d="M44 52 Q50 47 56 52" stroke="#1E293B" stroke-width="2.2" fill="none"/><path d="M35 35 Q38 41 35 45 Q32 41 35 35 Z" fill="#38BDF8"/>'
+      };
+
+      const DEV_POSES = {
+        normal: '<path d="M62 72 Q72 70 76 62" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="77" cy="60" r="4.5" fill="#FDE1C3"/>',
+        guts:   '<path d="M62 72 Q74 62 78 50" stroke="#1E3A5F" stroke-width="7.5" stroke-linecap="round" fill="none"/><circle cx="79" cy="48" r="5" fill="#FDE1C3"/><path d="M84 42 L89 39 M85 48 L91 48" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>',
+        down:   '<path d="M62 74 Q68 82 70 89" stroke="#1E3A5F" stroke-width="7" stroke-linecap="round" fill="none"/>'
+      };
+
+      const CHEF_FACES = {
+        neutral: '<path d="M38 38 L44 39" stroke="#475569" stroke-width="2"/><path d="M55 38 L49 39" stroke="#475569" stroke-width="2"/><circle cx="41" cy="42" r="2" fill="#1E293B"/><circle cx="52" cy="42" r="2" fill="#1E293B"/><path d="M40 49 Q46 47 53 49" stroke="#64748B" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M43 52 Q46 52 50 52" stroke="#1E293B" stroke-width="1.6" fill="none"/>',
+        smile:   '<path d="M38 42 Q41 38 44 42" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M49 42 Q52 38 55 42" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M40 48 Q46 46 53 48" stroke="#64748B" stroke-width="2.2" fill="none"/><path d="M42 50 Q46 55 51 50" stroke="#1E293B" stroke-width="2" fill="none"/>',
+        wow:     '<circle cx="41" cy="41" r="2.8" fill="#1E293B"/><circle cx="52" cy="41" r="2.8" fill="#1E293B"/><circle cx="40.2" cy="40.2" r="0.9" fill="#fff"/><circle cx="51.2" cy="40.2" r="0.9" fill="#fff"/><ellipse cx="46" cy="51" rx="3.8" ry="3.2" fill="#DC2626"/>',
+        strict:  '<path d="M37 37 L44 40" stroke="#1E293B" stroke-width="2.2"/><path d="M56 37 L49 40" stroke="#1E293B" stroke-width="2.2"/><circle cx="41" cy="43" r="1.9" fill="#1E293B"/><circle cx="52" cy="43" r="1.9" fill="#1E293B"/><path d="M40 50 Q46 48 53 50" stroke="#64748B" stroke-width="2.4" fill="none"/><path d="M42 53 Q46 51 50 53" stroke="#1E293B" stroke-width="2" fill="none"/>',
+        angry:   '<path d="M36 36 L44 41" stroke="#991B1B" stroke-width="2.5"/><path d="M57 36 L49 41" stroke="#991B1B" stroke-width="2.5"/><circle cx="41" cy="43" r="1.8" fill="#1E293B"/><circle cx="52" cy="43" r="1.8" fill="#1E293B"/><path d="M40 52 Q46 48 53 52" stroke="#991B1B" stroke-width="2.4" fill="none"/><path d="M61 32 L65 30 M62 36 L66 36" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>'
+      };
+
+      const CHEF_POSES = {
+        arms: '<path d="M28 79 Q48 74 68 79" stroke="#E2E8F0" stroke-width="7.5" stroke-linecap="round" fill="none"/><path d="M28 79 Q48 74 68 79" stroke="#CBD5E1" stroke-width="1.5" fill="none"/>',
+        chin: '<path d="M29 79 Q36 68 42 58" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="43" cy="57" r="4.2" fill="#FAD8B8"/>',
+        clap: '<path d="M26 76 Q34 66 42 70" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="44" cy="70" r="4.5" fill="#FAD8B8"/><path d="M36 62 L39 58 M44 60 L44 56" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>'
+      };
+
+      // ===== 全5ターンの質問＆選択肢プール（各ターン3展開 × 9選択肢＝計45選択肢） =====
+      const TURN_POOLS = [
+        {
+          scenarios: [
+            {
+              title: '🎤 第1幕：開発担当者のプレゼン',
+              desc: '超一流パティシエを前にモンブラン登場！最初の一撃はどう攻める？',
+              chefBubble: 'お手並み拝見だ',
+              devBubble: '渾身の自信作です！',
+              chefMood: 'neutral', chefPose: 'arms', devMood: 'serious', devPose: 'normal'
+            },
+            {
+              title: '🎤 第1幕：運命の試食前トーク',
+              desc: '「またコンビニのモンブランか…」少し懐疑的な空気。何を一番に推す？',
+              chefBubble: '専門店と比べよう',
+              devBubble: '驚かせてみせます！',
+              chefMood: 'strict', chefPose: 'arms', devMood: 'serious', devPose: 'normal'
+            },
+            {
+              title: '🎤 第1幕：番組オープニング特集',
+              desc: 'スタジオの注目が一斉に集まる！開発チームが最も胸を張るポイントは？',
+              chefBubble: 'どこが新しいんだ？',
+              devBubble: 'ここを見てください！',
+              chefMood: 'neutral', chefPose: 'chin', devMood: 'smile', devPose: 'normal'
+            }
+          ],
+          choices: [
+            { id: 't1_g1', kind: 'good', style: 'chestnut', main: '和栗ペースト比率MAX！', sub: '栗本来の香りで王道勝負', baseGain: 18, chefSay: '本物の和栗の香りだな！', devSay: '素材が命です！', react: 'パティシエが前のめりに！王道の好スタート！', sns: '和栗たっぷりとか絶対おいしいやつ🌰' },
+            { id: 't1_g2', kind: 'good', style: 'craft', main: '無糖クリーム×防湿土台', sub: 'プロ顔負けの3層構造美', baseGain: 18, chefSay: '構造が計算されてるな', devSay: '食感が自慢です！', react: '「無糖生クリーム採用か！」プロが頷く！', sns: '無糖生クリーム採用はガチすぎる🍰' },
+            { id: 't1_g3', kind: 'good', style: 'buzz', main: '極細1mmの絞りたて映像！', sub: 'シズル感でスタジオ魅了', baseGain: 16, chefSay: '見た目が美しいな…！', devSay: '映えも完璧です！', react: 'スタジオから「うわぁ〜！」と大歓声！', sns: '断面ヤバすぎ！！今すぐ食べたい🤤✨' },
+            { id: 't1_g4', kind: 'good', style: 'heart', main: '専門店800円級を300円台で！', sub: '圧倒的コスパを堂々宣言', baseGain: 16, chefSay: 'この価格で和栗とは…', devSay: '毎日買える贅沢です', react: '「コンビニの役割を分かってる」と高評価！', sns: '300円台でこのクオリティは神コスパ🤝' },
+            { id: 't1_c1', kind: 'curve', style: 'craft', isCurve: true, curveRule: () => ({ ok: true, gain: 25, msg: '「栗じゃないんかい！」と爆笑＆土台への執念に感服！' }), main: '実は土台のメレンゲに命かけてます', sub: '正直すぎる変化球アピール', chefSay: '栗じゃなくて土台か！？', devSay: 'サクサクが命で…！', sns: 'モンブランなのに土台推しで草w でも気になる✨' },
+            { id: 't1_c2', kind: 'curve', style: 'heart', isCurve: true, curveRule: () => ({ ok: true, gain: 23, msg: '「赤字覚悟」のぶっちゃけにスタジオ騒然＆SNS即バズ！' }), main: '赤字覚悟！売れすぎると困ります', sub: '衝撃のぶっちゃけトーク', chefSay: 'おいおい本音か！？', devSay: '原価ギリギリで…', sns: '赤字覚悟とか聞いたら買い占めたくなるじゃん🤝' },
+            { id: 't1_t1', kind: 'trap', style: 'heart', isTrap: true, baseGain: -14, main: '栗よりカップの持ちやすさ推し', sub: '容器の使いやすさを熱弁', chefSay: 'モンブランの話をしろ…', devSay: 'あ、食べやすくて…', react: '📉 期待値急落！ズレたアピールにスタジオが凍りついた…', sns: 'いや味の話を聞いてるんだけどw 期待外れかも💦' },
+            { id: 't1_t2', kind: 'trap', style: 'buzz', isTrap: true, baseGain: -16, main: '正直、他社さんのパクリです', sub: 'まさかの自虐ボケが滑る', chefSay: '冗談でも言うな！', devSay: 'い、いや参考に…！', react: '📉 期待値急落！シャレにならない発言に場が静まり返る…', sns: 'テレビでそれ言っちゃダメでしょ🥶' },
+            { id: 't1_t3', kind: 'trap', style: 'chestnut', isTrap: true, baseGain: -13, main: '香料を強めて栗っぽくしました', sub: 'コスト優先の裏話をうっかり暴露', chefSay: '香料頼みとはガッカリだ', devSay: 'あっ、口が滑った…', react: '📉 期待値急落！パティシエが露骨に眉をひそめた…', sns: '香料マシマシはちょっと萎えるかも…💦' }
+          ]
+        },
+        {
+          scenarios: [
+            {
+              title: '🥄 第2幕：実食＆MCの謎ボケ！？',
+              desc: '実食中、MCが「これ栗じゃなくてサツマイモじゃない？」と謎のボケ！どう返す？',
+              chefBubble: 'ん…これは…',
+              devBubble: 'えっ！？MCさん！？',
+              chefMood: 'neutral', chefPose: 'chin', devMood: 'sweat', devPose: 'normal'
+            },
+            {
+              title: '🥄 第2幕：沈黙の一口目',
+              desc: 'パティシエが無言でゆっくり味わっている…。緊張の沈黙をどう破る？',
+              chefBubble: '……（無言）',
+              devBubble: 'ド、ドキドキする…',
+              chefMood: 'strict', chefPose: 'chin', devMood: 'sweat', devPose: 'normal'
+            },
+            {
+              title: '🥄 第2幕：試食の香りチェック',
+              desc: '「まずは香りを確認しよう」パティシエがフォークを止めた！どこに注目させる？',
+              chefBubble: '香りの立ち方は…',
+              devBubble: 'そこが勝負です！',
+              chefMood: 'neutral', chefPose: 'arms', devMood: 'serious', devPose: 'normal'
+            }
+          ],
+          choices: [
+            { id: 't2_g1', kind: 'good', style: 'chestnut', main: '国産和栗100%の香りです！', sub: '真面目に栗の格を伝える', baseGain: 16, chefSay: '確かに濃い和栗だ！', devSay: '本物の香りです！', react: '真剣なアピールで和栗の本物感がしっかり伝わった！', sns: '開発者さんのガチ解説いいな🌰' },
+            { id: 't2_g2', kind: 'good', style: 'buzz', main: 'MCさん、味覚ジャッジ不合格！', sub: 'ノリツッコミで爆笑を奪う', baseGain: 21, chefSay: 'ははは、一本取られたな', devSay: 'ナイス返し！？', react: 'スタジオ大爆笑！一気に温かい空気に包まれた！', sns: '開発者さんのツッコミキレキレすぎwww✨' },
+            { id: 't2_g3', kind: 'good', style: 'craft', main: '口どけ0.5秒の秘密を解説', sub: '冷静に専門知識で魅せる', baseGain: 17, chefSay: 'ほぉ、見事な口どけだ', devSay: '温度帯がカギです', react: 'パティシエが「確かに軽い！」と納得の表情！', sns: '0.5秒の口どけってプロの仕事すぎる🍰' },
+            { id: 't2_g4', kind: 'good', style: 'heart', main: '最後まで飽きない軽やかな甘さ', sub: 'お客さま目線のバランス推し', baseGain: 15, chefSay: 'ペロッと食べられるな', devSay: '毎日食べたくなる味です', react: '「食べやすさが絶妙だね」と柔らかな笑顔！', sns: '甘すぎないモンブラン最高！絶対買う🤝' },
+            { id: 't2_c1', kind: 'curve', style: 'heart', isCurve: true, curveRule: (st) => st.hype >= 44 ? { ok: true, gain: 26, msg: '「工場の機械が止まった苦労話」にスタジオ感動の拍手！' } : { ok: false, gain: -12, msg: '📉 期待値ダウン！流れを無視した重い話に空気が凍った…' }, main: '実は試作中に工場の機械が止まり…', sub: '唐突な苦労話で涙を誘う', chefSay: 'なんと…そんな苦労が', devSay: '夜通し直しまして…', sns: '機械止まった裏話アツすぎ😭応援する！' },
+            { id: 't2_c2', kind: 'curve', style: 'chestnut', isCurve: true, curveRule: (st) => st.hype >= 40 ? { ok: true, gain: 24, msg: '「目を閉じて味わって！」の無茶振りにパティシエが「…おっ！」と開眼！' } : { ok: false, gain: -10, msg: '📉 期待値ダウン！「指図するな」と少しピリついた空気に…' }, main: '目を閉じて香りだけ感じて！', sub: '超一流への大胆な食べ方指定', chefSay: 'ほぉ…確かに香りが立つ', devSay: '届きましたか！？', sns: 'パティシエに目閉じさせるの強心臓すぎw🌰' },
+            { id: 't2_t1', kind: 'trap', style: 'heart', isTrap: true, baseGain: -18, main: '原価が安いのでこれが限界です', sub: 'つい本音の言い訳がポロリ', chefSay: '限界を言い訳にするな！', devSay: 'す、すみません…', react: '📉 期待値急落！言い訳がましい発言にパティシエ激渋顔…', sns: '開発者が「これが限界」って言っちゃダメでしょ🥶' },
+            { id: 't2_t2', kind: 'trap', style: 'buzz', isTrap: true, baseGain: -15, main: '味が薄ければシロップ足して！', sub: 'まさかの丸投げアドバイス', chefSay: '完成品じゃないのか！？', devSay: 'あっ、アレンジで…', react: '📉 期待値急落！自信のなさが露呈してスタジオ微妙な空気…', sns: '自分でシロップ足すモンブランは嫌だわw💦' },
+            { id: 't2_t3', kind: 'trap', style: 'craft', isTrap: true, baseGain: -14, main: '実は僕、栗が苦手なんです', sub: '衝撃の告白に全員ズッコケ', chefSay: 'なぜ担当したんだ…', devSay: 'そ、それは…', react: '📉 期待値急落！説得力が一気に吹き飛んでしまった…', sns: '栗苦手な人が作ったんかい！！😂💦' }
+          ]
+        },
+        {
+          scenarios: [
+            {
+              title: '⚡ 第3幕：厳しい指摘＆SNS炎上危機！',
+              desc: '「後味が少し重い」と指摘され、SNSでも「398円は高すぎ？」とザワつき始めた！',
+              chefBubble: '少し重くないか？',
+              devBubble: 'ここで挽回する…！',
+              chefMood: 'strict', chefPose: 'arms', devMood: 'sweat', devPose: 'normal'
+            },
+            {
+              title: '⚡ 第3幕：土台の湿気ツッコミ！',
+              desc: '「コンビニの冷蔵棚だと、時間が経つと土台が湿気るのでは？」鋭い指摘が飛ぶ！',
+              chefBubble: '湿気対策はどうだ？',
+              devBubble: '想定内の質問です！',
+              chefMood: 'strict', chefPose: 'chin', devMood: 'serious', devPose: 'normal'
+            },
+            {
+              title: '⚡ 第3幕：クリームとのバランス論争',
+              desc: '「栗の風味が生クリームに少し押されている気がするな…」審査員の表情が曇る！',
+              chefBubble: '栗が負けてないか？',
+              devBubble: 'ここが正念場だ…！',
+              chefMood: 'strict', chefPose: 'arms', devMood: 'sweat', devPose: 'normal'
+            }
+          ],
+          choices: [
+            { id: 't3_g1', kind: 'good', style: 'chestnut', main: '渋皮ごと練り込んだ本格派です', sub: '和栗の格で真っ向勝負', baseGain: 18, chefSay: '渋皮のコクか…納得だ', devSay: '本物にこだわりました', react: '「渋皮のほろ苦さか！」パティシエが唸る！', sns: '渋皮ごと使ってるなら398円むしろ安すぎ🌰' },
+            { id: 't3_g2', kind: 'good', style: 'craft', main: '極薄チョコ防湿でサクサク維持', sub: '見えない技術でプロを納得', baseGain: 19, chefSay: '工場でそこまでやるか！', devSay: '妥協ゼロです！', react: '「プロの技だ！」スタジオから拍手が湧き起こる！', sns: '極薄チョココーティングとか神仕事🍰👏' },
+            { id: 't3_g3', kind: 'good', style: 'buzz', main: '専門店800円の半額以下です！', sub: 'ズバッと切り返し炎上鎮火', baseGain: 17, chefSay: '確かに専門店なら倍だな', devSay: 'コスパ最強です！', react: 'SNSの「高すぎ」論争が一瞬で「むしろ安い！」に反転！', sns: '専門店800円級が398円はバグ！明日買う✨' },
+            { id: 't3_g4', kind: 'good', style: 'heart', main: 'ご指摘感謝！改良に活かします', sub: '誠実な受け止めで好感度上昇', baseGain: 15, chefSay: 'その素直さは大事だな', devSay: '勉強になります！', react: '誠実な姿勢にスタジオから温かい拍手が起きた！', sns: '素直に受け止める開発者さん推せる🤝' },
+            { id: 't3_c1', kind: 'curve', style: 'heart', isCurve: true, curveRule: (st) => st.hype >= 58 ? { ok: true, gain: 28, msg: '「社長のダメ出しで前日作り直し」秘話が大ウケ＆炎上完全鎮火！' } : { ok: false, gain: -13, msg: '📉 期待値ダウン！「段取り悪いだけでは？」と厳しいツッコミ…' }, main: '社長のダメ出しで発売前日に作り直し', sub: '禁断の修羅場エピソード投下', chefSay: '前日に！？執念だな…', devSay: '徹夜しました！', sns: '発売前日に作り直しとか開発陣に拍手👏😭' },
+            { id: 't3_c2', kind: 'curve', style: 'craft', isCurve: true, curveRule: (st) => st.hype >= 54 ? { ok: true, gain: 25, msg: '「実は無糖クリームの脂肪分を0.1%単位で調整」オタク熱にプロ脱帽！' } : { ok: false, gain: -9, msg: '📉 期待値ダウン！専門用語が多すぎてお茶の間が置いてけぼり…' }, main: '脂肪分を0.1%単位で80回調整！', sub: '狂気の開発オタクトーク', chefSay: '0.1%単位！？本物だ…', devSay: '数値は嘘をつきません', sns: '0.1%単位の調整は変態的こだわりで好き🍰🔥' },
+            { id: 't3_t1', kind: 'trap', style: 'buzz', isTrap: true, baseGain: -22, main: 'プロの舌より大衆ウケが正義です', sub: '自信過剰に真っ向反論！', chefSay: 'なっ…失礼な言い草だ！', devSay: 'あ、いやその…！', react: '📉 期待値大暴落！審査員の反感を買いスタジオが凍りついた…', sns: 'うわ、開発者の態度でかすぎて炎上してる…🔥💀' },
+            { id: 't3_t2', kind: 'trap', style: 'heart', isTrap: true, baseGain: -16, main: '甘すぎるのは仕様なので…', sub: '開き直って受け流す', chefSay: '改良する気がないのか？', devSay: 'うっ…言葉が…', react: '📉 期待値急落！開き直り発言にSNSがザワつく…', sns: '「仕様です」は草w ちょっと買う気失せたかも💦' },
+            { id: 't3_t3', kind: 'trap', style: 'craft', isTrap: true, baseGain: -17, main: '湿気るのが嫌ならすぐ食べて！', sub: 'お客さまに責任転嫁', chefSay: 'それを解決するのがプロだ', devSay: 'し、失言しました…', react: '📉 期待値急落！パティシエの目が完全に冷え切った…', sns: 'いや持ち帰って食べるもんじゃんw それはダメ🥶' }
+          ]
+        },
+        {
+          scenarios: [
+            {
+              title: '📱 第4幕：SNSトレンド争奪戦！',
+              desc: '「#コンビニモンブラン」がトレンド入り！視聴者の「今すぐ買いたい」をどう高める？',
+              chefBubble: 'SNSも凄いな…',
+              devBubble: '今が勝負どころ！',
+              chefMood: 'neutral', chefPose: 'chin', devMood: 'serious', devPose: 'normal'
+            },
+            {
+              title: '📱 第4幕：放送終盤の爆買いタイム',
+              desc: '「明日朝イチで買いに行く！」の声が続出中！さらなるバズを生む一手は？',
+              chefBubble: 'お茶の間が沸いてるな',
+              devBubble: '一気に畳みかけます！',
+              chefMood: 'smile', chefPose: 'arms', devMood: 'smile', devPose: 'normal'
+            },
+            {
+              title: '📱 第4幕：スタジオ絶賛ムード',
+              desc: 'タレント陣も「これ専門店超え！」と大興奮！ここで視聴者に何を届ける？',
+              chefBubble: '悪くない空気だな',
+              devBubble: 'あと一押しです！',
+              chefMood: 'neutral', chefPose: 'chin', devMood: 'serious', devPose: 'normal'
+            }
+          ],
+          choices: [
+            { id: 't4_g1', kind: 'good', style: 'craft', main: '今夜21時、全店フル納品宣言！', sub: '供給体制で今夜ダッシュ確定', baseGain: 18, chefSay: '今夜すぐ買えるのか！', devSay: '在庫たっぷりです！', react: '視聴者の「今から買いに行く！」が一気に爆発！', sns: '21時納品きた！！財布持って待機中🏃‍♂️💨' },
+            { id: 't4_g2', kind: 'good', style: 'buzz', main: '常温5分で香り2倍の裏ワザ！', sub: 'バズる食べ方提案で1位奪取', baseGain: 21, chefSay: 'おっ、本当に香りが立つ！', devSay: 'ぜひお試しを！', react: '見事トレンド1位獲得！！スタジオ大歓声！！', sns: '#コンビニモンブラン 常温5分ワザ絶対やる✨' },
+            { id: 't4_g3', kind: 'good', style: 'chestnut', main: '和栗農家の感動密着VTR', sub: '産地への愛で涙腺を刺激', baseGain: 17, chefSay: '生産者への愛を感じる', devSay: '農家さんに感謝です', react: 'スタジオ中が感動！パティシエも目を細める！', sns: '和栗農家さんありがとう…明日朝イチで買う🌰😭' },
+            { id: 't4_g4', kind: 'good', style: 'heart', main: '頑張った日のご褒美スイーツに', sub: '優しい呼びかけで共感MAX', baseGain: 16, chefSay: '心まで満たされるな', devSay: 'お疲れさまの一品に', react: 'お茶の間の共感が広がり、買いたい度が一気に上昇！', sns: '今週頑張った自分へのご褒美に買う🥹🤝' },
+            { id: 't4_c1', kind: 'curve', style: 'heart', isCurve: true, curveRule: (st) => st.hype >= 60 ? { ok: true, gain: 25, msg: '「正直、自腹で毎日食べてます」素朴な告白に好感度爆発！' } : { ok: false, gain: -10, msg: '📉 期待値ダウン！この流れでのゆる発言にスタジオ微妙な空気…' }, main: '正直、自腹で毎日食べてます', sub: '開発者の素朴すぎる愛の告白', chefSay: '自分が一番のファンか！', devSay: 'てへへ…大好きで', sns: '自腹で毎日食べてる開発者推せるwww🤝' },
+            { id: 't4_c2', kind: 'curve', style: 'buzz', isCurve: true, curveRule: (st) => st.hype >= 65 ? { ok: true, gain: 26, msg: '「MCさん、もう1個どう？」即興おかわり演出がSNSで大バズり！' } : { ok: false, gain: -11, msg: '📉 期待値ダウン！「押し売りみたい…」とやや引き気味に…' }, main: 'MCさん、おかわり用意しました！', sub: '台本なしの即興サプライズ', chefSay: 'おっ、私ももう一口…', devSay: 'どんどんどうぞ！', sns: 'パティシエまでおかわりしてるの神展開すぎ✨' },
+            { id: 't4_t1', kind: 'trap', style: 'buzz', isTrap: true, baseGain: -20, main: 'SNSの悪評は無視します！', sub: '強気にアンチを一蹴', chefSay: 'お客の声を聞かんのか…', devSay: 'しまった、言い過ぎた！', react: '📉 期待値急落！視聴者ドン引きでトレンドが炎上ムードに…', sns: '「悪評は無視」はヤバいって…一気に冷めた🥶' },
+            { id: 't4_t2', kind: 'trap', style: 'craft', isTrap: true, baseGain: -17, main: '在庫は各店2個だけです！', sub: '品薄商法が裏目に出る', chefSay: '買えないなら意味がない', devSay: 'レ、レア感かと…', react: '📉 期待値急落！「どうせ買えないじゃん」と視聴者離脱…', sns: '各店2個は転売ヤーの餌食だろ💢買う気失せた' },
+            { id: 't4_t3', kind: 'trap', style: 'chestnut', isTrap: true, baseGain: -15, main: 'ついでに新作おにぎりも宣伝！', sub: '空気を読まない別商品PR', chefSay: 'モンブランに集中しろ！', devSay: 'あ、上からの指示で…', react: '📉 期待値急落！せっかくの熱気が一気に冷めてしまった…', sns: '今おにぎりの話するなwww 空気読んで💦' }
+          ]
+        },
+        {
+          scenarios: [
+            {
+              title: '🥁 第5幕：運命のジャッジ直前！',
+              desc: 'いよいよ超一流パティシエ7名が札を上げる瞬間！運命を変える最後の一言は？',
+              chefBubble: 'さあ、判定だ…',
+              devBubble: 'お願いします！！',
+              chefMood: 'neutral', chefPose: 'arms', devMood: 'sweat', devPose: 'normal'
+            },
+            {
+              title: '🥁 第5幕：静寂のカウントダウン',
+              desc: 'スタジオの照明が落ち、スポットライトがモンブランを照らす。最後のひと押しは？',
+              chefBubble: '覚悟を聞こう',
+              devBubble: 'すべて懸けました！',
+              chefMood: 'strict', chefPose: 'arms', devMood: 'serious', devPose: 'normal'
+            },
+            {
+              title: '🥁 第5幕：満場一致なるか！？',
+              desc: '「それでは…ジャッジ！」の直前！視聴者と審査員の心を掴み切る締めくくりは？',
+              chefBubble: '札に手をかけるぞ',
+              devBubble: '届け、この想い！',
+              chefMood: 'neutral', chefPose: 'chin', devMood: 'sweat', devPose: 'normal'
+            }
+          ],
+          choices: [
+            { id: 't5_g1', kind: 'good', style: 'chestnut', main: '和栗の常識を壊す一品です！', sub: '魂を込めた王道の決め台詞', baseGain: 18, chefSay: '見事な気迫だ…！', devSay: '届け、和栗愛！', react: '堂々たる締め！満場一致の空気がスタジオを包む！', sns: 'これは満場一致くるでしょ！！頼む🌰👑' },
+            { id: 't5_g2', kind: 'good', style: 'craft', main: '味・構造・価格、完璧です！', sub: '揺るぎないプロの自信で締める', baseGain: 18, chefSay: 'その自信、受け取った', devSay: '計算通りです！', react: 'パティシエたちが深く頷き、一斉に札へ手をかける！', sns: '説得力レベチだった！合格間違いなし🍰' },
+            { id: 't5_g3', kind: 'good', style: 'buzz', main: '全員で「ジョブチェン！」コール', sub: 'スタジオ一体感MAXで突入', baseGain: 17, chefSay: 'よし、盛り上がってきた！', devSay: 'ジョブチェン！！', react: '最高潮の熱気の中、運命のジャッジへ！！', sns: '神回すぎる！！もう口がモンブラン🤤✨' },
+            { id: 't5_g4', kind: 'good', style: 'heart', main: '全国の甘いもの好きに笑顔を！', sub: '感謝を込めた温かい締め', baseGain: 17, chefSay: '素晴らしい志だな', devSay: 'ありがとうございます！', react: '温かい拍手に包まれ、いよいよ運命の札が上がる！', sns: '結果どうあれ明日朝イチで買う👏🤝' },
+            { id: 't5_c1', kind: 'curve', style: 'heart', isCurve: true, curveRule: (st) => st.hype >= 85 ? { ok: true, gain: 30, msg: '「そこまで言うなら！」スタジオ騒然の大フィーバー突入！！' } : { ok: false, gain: -16, msg: '📉 期待値急落！「いや重すぎるよ…」プレッシャーで場が引いた…' }, main: '不合格なら頭丸めます！！', sub: '超ハイリスクな覚悟の賭け', chefSay: 'そこまで懸けてるのか！', devSay: '本気なんです！！', sns: '頭丸めます宣言ヤバすぎwww 頼む合格してくれ🔥' },
+            { id: 't5_c2', kind: 'curve', style: 'chestnut', isCurve: true, curveRule: (st) => st.hype >= 80 ? { ok: true, gain: 28, msg: '「満場一致なら1週間50円引き！」太っ腹公約にスタジオ＆SNS大爆発！！' } : { ok: false, gain: -12, msg: '📉 期待値ダウン！「値引きで釣るな」と審査員が苦笑い…' }, main: '満場一致なら50円引きにします！', sub: '部長に無断の太っ腹公約', chefSay: 'おいおい勝手にいいのか！？', devSay: '怒られてもやります！', sns: '50円引き公約きたーーー！！絶対満場一致して🔥✨' },
+            { id: 't5_t1', kind: 'trap', style: 'heart', isTrap: true, baseGain: -24, main: '売れなくても来月すぐ廃盤なので', sub: 'まさかのやる気ゼロ発言…', chefSay: '商品への愛はないのか！', devSay: 'あっ…本音が…！', react: '📉 期待値大暴落！スタジオ全員が絶句し空気が完全に凍った…', sns: '来月廃盤とか言われたら誰も買わんわwww💀' },
+            { id: 't5_t2', kind: 'trap', style: 'buzz', isTrap: true, baseGain: -19, main: '不合格なら審査員の舌がおかしい', sub: '最後の最後で禁断の暴言！', chefSay: 'なんだと…！？', devSay: 'や、やらかした！！', react: '📉 期待値大暴落！パティシエの顔色が一変した…', sns: '最後の最後で暴言吐いてて草も生えない💀🔥' },
+            { id: 't5_t3', kind: 'trap', style: 'craft', isTrap: true, baseGain: -16, main: '実は来週リニューアル予定です', sub: '今買う気を削ぐうっかり発言', chefSay: 'じゃあ来週買えばいいのか？', devSay: 'あっ、言っちゃダメなやつ…', react: '📉 期待値急落！視聴者の購買意欲が一気にしぼんだ…', sns: '来週リニューアルなら今週買わなくていいじゃん💦' }
+          ]
+        }
+      ];
+
+      // ===== 毎回ランダム抽出＆シャッフル（連続プレイ時の重複軽減付き） =====
+      let lastSessionMeta = { scenarioIdx: [], choiceIds: [] };
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function pickAvoidingPrev(pool, count, prevSet) {
+        const fresh = shuffle(pool.filter((item) => !prevSet.has(item.id)));
+        const stale = shuffle(pool.filter((item) => prevSet.has(item.id)));
+        return [...fresh, ...stale].slice(0, count);
+      }
+
+      function buildSessionTurns() {
+        const nextScenarioIdx = [];
+        const nextChoiceIds = [];
+
+        const built = TURN_POOLS.map((pool, tIdx) => {
+          // 1. シナリオ（質問・展開）を前回と被らないようランダム選出
+          const prevScIdx = lastSessionMeta.scenarioIdx[tIdx];
+          const scCandidates = pool.scenarios.map((_, i) => i).filter((i) => i !== prevScIdx);
+          const chosenScIdx = scCandidates.length
+            ? scCandidates[Math.floor(Math.random() * scCandidates.length)]
+            : 0;
+          nextScenarioIdx.push(chosenScIdx);
+          const sc = pool.scenarios[chosenScIdx];
+
+          // 2. 選択肢をバランス良く4つ抽出（プラス系・変化球・マイナス地雷が必ず混ざる）
+          const prevIds = new Set(lastSessionMeta.choiceIds[tIdx] || []);
+          const goods = pool.choices.filter((c) => c.kind === 'good');
+          const curves = pool.choices.filter((c) => c.kind === 'curve');
+          const traps = pool.choices.filter((c) => c.kind === 'trap');
+
+          // 70%: プラス2 + 変化球1 + 地雷1 / 30%: プラス1 + 変化球1 + 地雷2（スリル回）
+          const hardPattern = Math.random() < 0.30;
+          const pickedGoods = pickAvoidingPrev(goods, hardPattern ? 1 : 2, prevIds);
+          const pickedCurves = pickAvoidingPrev(curves, 1, prevIds);
+          const pickedTraps = pickAvoidingPrev(traps, hardPattern ? 2 : 1, prevIds);
+
+          // 3. 表示位置（左上・右上・左下・右下）を完全シャッフル
+          const finalChoices = shuffle([...pickedGoods, ...pickedCurves, ...pickedTraps]);
+          nextChoiceIds.push(finalChoices.map((c) => c.id));
+
+          return { ...sc, choices: finalChoices };
+        });
+
+        lastSessionMeta = { scenarioIdx: nextScenarioIdx, choiceIds: nextChoiceIds };
+        return built;
+      }
+
+      let TURNS = buildSessionTurns();
+
+      const GOLDEN_PAIRS = {
+        'chestnut+craft': { name: 'パティシエ脱帽の完成度', bonusMult: 1.32 },
+        'buzz+heart':     { name: '専門店超えバズ爆買い',   bonusMult: 1.32 },
+        'chestnut+heart': { name: '奇跡の300円台和栗',      bonusMult: 1.26 },
+        'buzz+craft':     { name: '断面美×サクサク革命',    bonusMult: 1.27 }
+      };
+
+      // ===== DOM参照 =====
+      const tvBezel = document.getElementById('tvBezel');
+      const tvStageViewport = document.getElementById('tvStageViewport');
+      const hypeTrack = document.getElementById('hypeTrack');
+      const turnBadge = document.getElementById('turnBadge');
+      const soundToggle = document.getElementById('soundToggle');
+      const hypeVal = document.getElementById('hypeVal');
+      const hypeFill = document.getElementById('hypeFill');
+      const feverTag = document.getElementById('feverTag');
+      const chefBubble = document.getElementById('chefBubble');
+      const devBubble = document.getElementById('devBubble');
+      const chefFigure = document.getElementById('chefFigure');
+      const devFigure = document.getElementById('devFigure');
+      const chefFace = document.getElementById('chefFace');
+      const devFace = document.getElementById('devFace');
+      const chefPose = document.getElementById('chefPose');
+      const devPose = document.getElementById('devPose');
+      const dishSparkle = document.getElementById('dishSparkle');
+      const sceneTitle = document.getElementById('sceneTitle');
+      const sceneDesc = document.getElementById('sceneDesc');
+      const storeLiveStrip = document.getElementById('storeLiveStrip');
+      const storeCrowdTrack = document.getElementById('storeCrowdTrack');
+      const storeLiveTag = document.getElementById('storeLiveTag');
+      const snsText = document.getElementById('snsText');
+      const reactionToast = document.getElementById('reactionToast');
+      const rtDelta = document.getElementById('rtDelta');
+      const rtMsg = document.getElementById('rtMsg');
+      const synergyStatus = document.getElementById('synergyStatus');
+      const choicesGrid = document.getElementById('choicesGrid');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const judgeOverlay = document.getElementById('judgeOverlay');
+      const judgeCardsReveal = document.getElementById('judgeCardsReveal');
+      const judgeSubText = document.getElementById('judgeSubText');
+
+      const resultOverlay = document.getElementById('resultOverlay');
+      const verdictBanner = document.getElementById('verdictBanner');
+      const verdictMain = document.getElementById('verdictMain');
+      const verdictVotes = document.getElementById('verdictVotes');
+      const salesAmount = document.getElementById('salesAmount');
+      const salesSub = document.getElementById('salesSub');
+      const rankCircle = document.getElementById('rankCircle');
+      const rankVal = document.getElementById('rankVal');
+      const rcSynergy = document.getElementById('rcSynergy');
+      const rcQuote = document.getElementById('rcQuote');
+      const retryBtn = document.getElementById('retryBtn');
+      const shareResultBtn = document.getElementById('shareResultBtn');
+      const lineShareBtn = document.getElementById('lineShareBtn');
+      const shareFeedback = document.getElementById('shareFeedback');
+
+      // ===== ゲーム状態 =====
+      let state = {
+        turnIndex: 0,
+        hype: 32,
+        history: [],
+        curveHits: 0,
+        locked: false,
+        lastResult: null
+      };
+
+      function getStyleCounts(arr) {
+        const c = { chestnut: 0, craft: 0, buzz: 0, heart: 0 };
+        arr.forEach((s) => { c[s] = (c[s] || 0) + 1; });
+        return c;
+      }
+
+      function isGoldenPairActive(arr) {
+        const unique = [...new Set(arr)].sort();
+        if (unique.length !== 2) return false;
+        return Boolean(GOLDEN_PAIRS[`${unique[0]}+${unique[1]}`]);
+      }
+
+      function setActorState(actor, mood, pose, anim = '') {
+        const faceEl = actor === 'chef' ? chefFace : devFace;
+        const poseEl = actor === 'chef' ? chefPose : devPose;
+        const figEl = actor === 'chef' ? chefFigure : devFigure;
+        if (actor === 'chef') {
+          faceEl.innerHTML = CHEF_FACES[mood] || CHEF_FACES.neutral;
+          poseEl.innerHTML = CHEF_POSES[pose] || CHEF_POSES.arms;
+        } else {
+          faceEl.innerHTML = DEV_FACES[mood] || DEV_FACES.serious;
+          poseEl.innerHTML = DEV_POSES[pose] || DEV_POSES.normal;
+        }
+        figEl.classList.remove('bounce', 'shake');
+        if (anim) {
+          void figEl.offsetWidth;
+          figEl.classList.add(anim);
+        }
+      }
+
+      function triggerDamageFlash() {
+        tvBezel.classList.remove('damage-flash');
+        hypeTrack.classList.remove('damage-flash');
+        void tvBezel.offsetWidth;
+        tvBezel.classList.add('damage-flash');
+        hypeTrack.classList.add('damage-flash');
+      }
+
+      function updateStoreLive(clampedHype) {
+        storeLiveStrip.classList.remove('st-dead', 'st-warm', 'st-crowd', 'st-panic');
+
+        if (clampedHype < 28) {
+          // 閑古鳥が鳴いている
+          storeLiveStrip.classList.add('st-dead');
+          storeCrowdTrack.innerHTML = `<span class="kankodori-bird">🐦</span><span style="font-size:10px;color:#94A3B8;font-weight:800;">ｶｰｶｰ…</span><span class="dead-leaf">🍂</span><span class="dead-leaf" style="animation-delay:0.8s;">🍃</span>`;
+          storeLiveTag.textContent = '🐦 閑古鳥…';
+        } else if (clampedHype < 55) {
+          // まばら
+          storeCrowdTrack.innerHTML = `<span class="crowd-person">🚶‍♀️</span><span class="crowd-person" style="opacity:0.7;">🚶</span>`;
+          storeLiveTag.textContent = '店舗前：まばら';
+        } else if (clampedHype < 88) {
+          // 行列ができ始めた
+          storeLiveStrip.classList.add('st-warm');
+          const folks = ['🧍‍♀️', '🧍‍♂️', '🧍‍♀️', '🧍‍♂️', '🚶‍♀️'];
+          storeCrowdTrack.innerHTML = folks.map((e) => `<span class="crowd-person">${e}</span>`).join('');
+          storeLiveTag.textContent = '🚶 行列発生！';
+        } else if (clampedHype < 115) {
+          // 大行列！
+          storeLiveStrip.classList.add('st-crowd');
+          const folks = ['🧍‍♀️', '🧍‍♂️', '🧍‍♀️', '🧍‍♂️', '🧍‍♀️', '🧍‍♂️', '🏃‍♀️', '🏃‍♂️'];
+          storeCrowdTrack.innerHTML = folks.map((e) => `<span class="crowd-person">${e}</span>`).join('');
+          storeLiveTag.textContent = '🔥 店頭大行列！';
+        } else {
+          // 爆売れパニック・完売必至！
+          storeLiveStrip.classList.add('st-panic');
+          const folks = ['🏃‍♀️', '🧍‍♂️', '🧍‍♀️', '🧍‍♂️', '🧍‍♀️', '🧍‍♂️', '🧍‍♀️', '🏃‍♂️', '✨'];
+          storeCrowdTrack.innerHTML = folks.map((e) => `<span class="crowd-person">${e}</span>`).join('');
+          storeLiveTag.textContent = '👑 完売パニック！';
+        }
+      }
+
+      function updateHypeUI() {
+        const clamped = Math.max(0, Math.min(150, Math.round(state.hype)));
+        hypeVal.textContent = `${clamped}%`;
+        hypeFill.style.width = `${Math.min(100, (clamped / 150) * 100)}%`;
+        updateStoreLive(clamped);
+
+        hypeFill.classList.remove('lv-low', 'lv-mid', 'lv-high', 'lv-fever');
+        if (clamped >= 115) {
+          hypeFill.classList.add('lv-fever');
+          feverTag.classList.add('show');
+          dishSparkle.textContent = '🌟✨🌟';
+        } else if (clamped >= 90) {
+          hypeFill.classList.add('lv-high');
+          feverTag.classList.remove('show');
+          dishSparkle.textContent = '✨✨';
+        } else if (clamped >= 48) {
+          hypeFill.classList.add('lv-mid');
+          feverTag.classList.remove('show');
+          dishSparkle.textContent = '✨';
+        } else {
+          hypeFill.classList.add('lv-low');
+          feverTag.classList.remove('show');
+          dishSparkle.textContent = '…';
+        }
+
+        const counts = getStyleCounts(state.history);
+        const maxCount = Math.max(0, ...Object.values(counts));
+        if (clamped >= 115) {
+          synergyStatus.textContent = '🌈 フィーバー！満場一致の予感！';
+        } else if (maxCount >= 3) {
+          synergyStatus.textContent = '🔥 路線統一シナジー発動中！';
+        } else if (state.history.length >= 2 && isGoldenPairActive(state.history)) {
+          synergyStatus.textContent = '✨ 黄金コンビの予感！';
+        } else {
+          synergyStatus.textContent = '🎲 変化球で一発逆転も！';
+        }
+      }
+
+      function renderTurn() {
+        const t = TURNS[state.turnIndex];
+        turnBadge.textContent = `${state.turnIndex + 1} / ${TURNS.length}`;
+        sceneTitle.textContent = t.title;
+        sceneDesc.textContent = t.desc;
+        chefBubble.textContent = t.chefBubble;
+        devBubble.textContent = t.devBubble;
+        tvStageViewport.classList.remove('stage-bright', 'stage-dim');
+        setActorState('chef', t.chefMood, t.chefPose || 'arms');
+        setActorState('dev', t.devMood, t.devPose || 'normal');
+
+        choicesGrid.innerHTML = t.choices.map((ch, idx) => {
+          const st = STYLES[ch.style];
+          const colorVar = ch.isCurve ? 'var(--c-curve)' : st.color;
+          const bgVar = ch.isCurve ? 'var(--c-curve-bg)' : st.bg;
+          return `
+            <button type="button" class="choice-card" data-idx="${idx}" style="--style-color:${colorVar};--style-bg:${bgVar};">
+              ${ch.isCurve ? '<span class="curve-badge">🎲 変化球</span>' : ''}
+              <div class="choice-top-row">
+                <span class="choice-emoji">${ch.isCurve ? '🎲' : st.icon}</span>
+                <span class="choice-style-lbl">${st.label}</span>
+              </div>
+              <div class="choice-main-text">${ch.main}</div>
+              <div class="choice-sub-hint">${ch.sub}</div>
+            </button>
+          `;
+        }).join('');
+
+        choicesGrid.querySelectorAll('.choice-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            handleChoice(Number(btn.dataset.idx), btn);
+          });
+        });
+      }
+
+      function handleChoice(choiceIdx, btnEl) {
+        ensureAudio();
+        state.locked = true;
+        btnEl.classList.add('is-picked');
+        choicesGrid.querySelectorAll('.choice-card').forEach((b) => { b.disabled = true; });
+
+        const turn = TURNS[state.turnIndex];
+        const ch = turn.choices[choiceIdx];
+        const prev = state.history[state.history.length - 1];
+
+        let delta = ch.baseGain || 15;
+        let toastKind = 'good';
+        let toastMsg = ch.react || '';
+        let isNegative = false;
+
+        if (ch.isTrap) {
+          delta = ch.baseGain;
+          toastKind = 'bad';
+          isNegative = true;
+          playBad();
+        } else if (ch.isCurve && ch.curveRule) {
+          const outcome = ch.curveRule(state);
+          delta = outcome.gain;
+          toastMsg = outcome.msg;
+          if (outcome.ok) {
+            state.curveHits += 1;
+            toastKind = 'synergy';
+            playSynergy();
+          } else {
+            isNegative = true;
+            toastKind = 'bad';
+            playBad();
+          }
+        }
+
+        state.history.push(ch.style);
+        const counts = getStyleCounts(state.history);
+        const sameCount = counts[ch.style];
+        const uniqueStyles = Object.values(counts).filter((v) => v > 0).length;
+
+        if (!ch.isCurve && !ch.isTrap) {
+          if (sameCount === 3) {
+            delta += 10;
+            toastKind = 'synergy';
+            toastMsg = `🔥 ${STYLES[ch.style].label}3連発！コンセプト一致ボーナス！`;
+            playSynergy();
+          } else if (sameCount >= 4) {
+            delta += 12;
+            toastKind = 'synergy';
+            toastMsg = `👑 完璧な一貫性！満場一致の予感！！`;
+            playSynergy();
+          } else if (prev && prev !== ch.style) {
+            const pairKey = [prev, ch.style].sort().join('+');
+            if (GOLDEN_PAIRS[pairKey] && uniqueStyles <= 2) {
+              delta += 8;
+              toastKind = 'synergy';
+              toastMsg = `✨ 黄金コンビ『${GOLDEN_PAIRS[pairKey].name}』発動！`;
+              playSynergy();
+            } else if (uniqueStyles === 4 && state.history.length >= 4) {
+              delta = -8;
+              toastKind = 'bad';
+              isNegative = true;
+              toastMsg = `📉 方向性がチグハグ…パティシエが眉をひそめた！`;
+              playBad();
+            } else {
+              playGood();
+            }
+          } else {
+            playGood();
+          }
+        }
+
+        state.hype = Math.max(5, Math.min(150, state.hype + delta));
+        snsText.textContent = (isNegative && !ch.isTrap) ? 'えっ、今ちょっとスタジオ凍ってない…？💦 #ジョブチェン' : ch.sns;
+
+        // キャラクターのリアクション＆スタジオ照明演出
+        chefBubble.textContent = (isNegative && !ch.isTrap) ? 'うーん、それはどうかな…' : ch.chefSay;
+        devBubble.textContent = (isNegative && !ch.isTrap) ? 'あっ、滑った…！？' : ch.devSay;
+        tvStageViewport.classList.remove('stage-bright', 'stage-dim');
+        if (isNegative || delta < 0) {
+          triggerDamageFlash();
+          tvStageViewport.classList.add('stage-dim');
+          setActorState('chef', delta <= -18 ? 'angry' : 'strict', 'arms', 'shake');
+          setActorState('dev', 'shock', 'down', 'shake');
+        } else if (toastKind === 'synergy') {
+          tvStageViewport.classList.add('stage-bright');
+          setActorState('chef', 'wow', 'clap', 'bounce');
+          setActorState('dev', 'smile', 'guts', 'bounce');
+        } else {
+          tvStageViewport.classList.add('stage-bright');
+          setActorState('chef', 'smile', 'chin', 'bounce');
+          setActorState('dev', 'smile', 'guts', 'bounce');
+        }
+
+        updateHypeUI();
+
+        reactionToast.className = `reaction-toast show ${toastKind}`;
+        rtDelta.textContent = delta >= 0 ? `期待値 +${delta}%` : `期待値 ${delta}%`;
+        rtMsg.textContent = toastMsg;
+
+        setTimeout(() => {
+          reactionToast.classList.remove('show');
+          state.turnIndex += 1;
+          if (state.turnIndex < TURNS.length) {
+            state.locked = false;
+            renderTurn();
+          } else {
+            runJudgeSequence();
+          }
+        }, 1100);
+      }
+
+      function evaluateFinalResult() {
+        const counts = getStyleCounts(state.history);
+        const entries = Object.entries(counts).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        const topStyle = entries[0][0];
+        const topCount = entries[0][1];
+        const uniqueCount = entries.length;
+
+        let synergyName = 'バランス構成';
+        let synergyMult = 1.0;
+
+        if (state.curveHits >= 2 && state.hype >= 115) {
+          synergyName = `🎲 神回『変化球ミラクル連発！』`;
+          synergyMult = 1.50;
+        } else if (topCount === 5) {
+          synergyName = `👑 極限特化『${STYLES[topStyle].label}マスター』`;
+          synergyMult = 1.48;
+        } else if (topCount === 4) {
+          synergyName = `🔥 神構成『揺るがぬ${STYLES[topStyle].label}』`;
+          synergyMult = 1.38;
+        } else if (uniqueCount === 2) {
+          const pairKey = [entries[0][0], entries[1][0]].sort().join('+');
+          if (GOLDEN_PAIRS[pairKey]) {
+            synergyName = `✨ 黄金コンビ『${GOLDEN_PAIRS[pairKey].name}』`;
+            synergyMult = GOLDEN_PAIRS[pairKey].bonusMult;
+          } else {
+            synergyName = `⚡ ツートップ構成`;
+            synergyMult = 1.14;
+          }
+        } else if (topCount === 3) {
+          synergyName = `👍 軸の通った『${STYLES[topStyle].label}軸』`;
+          synergyMult = 1.18;
+        } else if (uniqueCount === 4 && state.curveHits === 0) {
+          synergyName = `💦 方向性チグハグ（コンセプト迷子）`;
+          synergyMult = 0.74;
+        } else {
+          synergyName = state.curveHits >= 1 ? `🎲 変化球アクセント構成` : `🙂 手堅いミックス構成`;
+          synergyMult = state.curveHits >= 1 ? 1.12 : 0.96;
+        }
+
+        const effectiveScore = state.hype * (0.85 + synergyMult * 0.2);
+        let passCount = 2;
+        if (effectiveScore >= 130 && synergyMult >= 1.12) passCount = 7;
+        else if (effectiveScore >= 114) passCount = 6;
+        else if (effectiveScore >= 96)  passCount = 5;
+        else if (effectiveScore >= 80)  passCount = 4;
+        else if (effectiveScore >= 62)  passCount = 3;
+        else passCount = 2;
+
+        // ジャッジ結果・販売個数（万個）・ランク・審査員コメントを整合させて算出
+        let verdict = '不合格…';
+        let verdictClass = 'fail';
+        let soldMan = 8; // 万個
+        let rank = 'D';
+        let quote = '「和栗の良さは感じるが、主張がブレてしまい見切りシールだらけに…。」';
+
+        // 期待値とシナジーの強さ（0.0〜1.0に正規化）
+        const power = Math.max(0, Math.min(1, ((state.hype * synergyMult) - 40) / 145));
+
+        if (passCount === 7) {
+          verdict = '👑 満場一致合格！！';
+          verdictClass = 'full-pass';
+          soldMan = Math.round(100 + power * 50); // 100万〜150万個
+          rank = 'S';
+          quote = '「社会現象レベルの爆売れ！全国で品薄になる伝説のモンブランだ！」';
+        } else if (passCount >= 5) {
+          verdict = '🎉 合格！！';
+          verdictClass = 'pass';
+          soldMan = Math.round(50 + power * 49); // 50万〜99万個
+          rank = 'A';
+          quote = '「大ヒット間違いなし！夕方には全国の冷蔵棚が空っぽになるぞ！」';
+        } else if (passCount === 4) {
+          verdict = '✨ ギリギリ合格！';
+          verdictClass = 'pass';
+          soldMan = Math.round(20 + power * 29); // 20万〜49万個
+          rank = 'B';
+          quote = '「まずまずの売れ行き！次は組み合わせを磨いて満場一致を狙おう！」';
+        } else {
+          soldMan = Math.max(1, Math.min(19, Math.round(3 + power * 16))); // 1万〜19万個
+          rank = soldMan >= 10 ? 'C' : 'D';
+          quote = soldMan >= 10
+            ? '「惜しい！期待外れで棚に余り気味…もう一押しがあれば！」'
+            : '「残念ながら見切りシールだらけに…。作戦を練り直してリベンジだ！」';
+        }
+
+        const approxOku = ((soldMan * 350) / 10000).toFixed(1); // 万個×350円 = 万円 → ÷10000 = 億円
+
+        return { passCount, verdict, verdictClass, synergyName, soldMan, approxOku, rank, quote };
+      }
+
+      function runJudgeSequence() {
+        const res = evaluateFinalResult();
+        state.lastResult = res;
+
+        const votes = Array(7).fill(false);
+        for (let i = 0; i < res.passCount; i++) votes[i] = true;
+        for (let i = votes.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [votes[i], votes[j]] = [votes[j], votes[i]];
+        }
+
+        judgeCardsReveal.innerHTML = votes.map((_, i) => `
+          <div class="j-plate" id="jplate-${i}">
+            <span>${JUDGE_AVATARS[i]}</span>
+            <span>？</span>
+          </div>
+        `).join('');
+        judgeSubText.textContent = '超一流パティシエ7名の札が上がります…！';
+        judgeOverlay.classList.remove('hidden');
+
+        votes.forEach((isPass, idx) => {
+          setTimeout(() => {
+            const plate = document.getElementById(`jplate-${idx}`);
+            if (!plate) return;
+            plate.classList.add(isPass ? 'pass' : 'fail');
+            plate.innerHTML = `<span>${JUDGE_AVATARS[idx]}</span><span>${isPass ? '合格' : '不合'}</span>`;
+            playJudgeFlip(isPass);
+          }, 260 + idx * 170);
+        });
+
+        setTimeout(() => {
+          judgeSubText.textContent = `${res.verdict}（${res.passCount} / 7）`;
+          playFanfare(res.passCount === 7);
+        }, 260 + 7 * 170 + 120);
+
+        setTimeout(() => {
+          judgeOverlay.classList.add('hidden');
+          showResultModal(res);
+        }, 260 + 7 * 170 + 900);
+      }
+
+      function showResultModal(res) {
+        verdictBanner.className = `verdict-banner ${res.verdictClass}`;
+        verdictMain.textContent = res.verdict;
+        verdictVotes.textContent = `${'⭕'.repeat(res.passCount)}${'❌'.repeat(7 - res.passCount)}（${res.passCount}/7）`;
+
+        rankVal.textContent = res.rank;
+        const rankColors = {
+          S: 'linear-gradient(145deg, #FACC15, #EA580C)',
+          A: 'linear-gradient(145deg, #FB923C, #EF4444)',
+          B: 'linear-gradient(145deg, #34D399, #008060)',
+          C: 'linear-gradient(145deg, #60A5FA, #2563EB)',
+          D: 'linear-gradient(145deg, #94A3B8, #475569)'
+        };
+        rankCircle.style.background = rankColors[res.rank] || rankColors.C;
+
+        rcSynergy.textContent = res.synergyName;
+        rcQuote.textContent = res.quote;
+        salesSub.textContent = `※1個350円換算（累計売上 約${res.approxOku}億円）`;
+        shareFeedback.textContent = '';
+
+        resultOverlay.classList.remove('hidden');
+
+        // 販売個数（万個）カウントアップアニメーション
+        const duration = 950;
+        const startTime = performance.now();
+        const target = res.soldMan;
+        function tick(now) {
+          const p = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const current = Math.max(0, Math.round(target * eased));
+          salesAmount.textContent = p >= 1 ? `${target.toLocaleString()}万個突破！` : `${current.toLocaleString()}万個`;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ===== 共有機能 =====
+      function buildShareText(includeUrl = true) {
+        const r = state.lastResult;
+        const verdictClean = r.verdict.replace(/[👑🎉✨💀]/g, '').trim();
+        const base = `ジョブチェンで『極上・和栗のモンブラン』が【${verdictClean}】！販売数は【${r.soldMan.toLocaleString()}万個】突破！（${r.rank}ランク） #ジョブチェン爆売れシミュレーション`;
+        return includeUrl ? `${base}\n${location.href}` : base;
+      }
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
+
+      async function handleShareResult() {
+        if (!state.lastResult) return;
+        const fullText = buildShareText(true);
+        const textOnly = buildShareText(false);
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'ジョブチェン｜極上・和栗のモンブラン爆売れシミュレーション',
+              text: textOnly,
+              url: location.href
+            });
+            shareFeedback.textContent = '✨ 共有しました！';
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        try {
+          await copyToClipboard(fullText);
+          shareFeedback.textContent = '📋 結果テキストをクリップボードにコピーしました！';
+        } catch {
+          shareFeedback.textContent = 'コピーに失敗しました。LINEボタンをお試しください。';
+        }
+      }
+
+      function handleLineShare() {
+        if (!state.lastResult) return;
+        const url = `https://line.me/R/msg/text/?${encodeURIComponent(buildShareText(true))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      function startGame() {
+        ensureAudio();
+        TURNS = buildSessionTurns();
+        state.turnIndex = 0;
+        state.hype = 32;
+        state.history = [];
+        state.curveHits = 0;
+        state.locked = false;
+        state.lastResult = null;
+
+        snsText.textContent = '#ジョブチェン 放送開始！「極上・和栗のモンブラン」専門店超えなるか🌰';
+        startOverlay.classList.add('hidden');
+        judgeOverlay.classList.add('hidden');
+        resultOverlay.classList.add('hidden');
+
+        updateHypeUI();
+        renderTurn();
+        playGood();
+      }
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) playTone(880, 0.06, 'sine', 0.08);
+      });
+
+      startBtn.addEventListener('click', startGame);
+      retryBtn.addEventListener('click', startGame);
+      shareResultBtn.addEventListener('click', handleShareResult);
+      lineShareBtn.addEventListener('click', handleLineShare);
+
+      // 初期描画
+      updateHypeUI();
+      renderTurn();
+    })();
+  </script>
+</body>
+</html>
