@@ -183,13 +183,32 @@
       flex-direction: column;
       justify-content: flex-end;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.35) 0%, transparent 55%),
-        repeating-linear-gradient(90deg, #B91C1C 0 26px, #F8FAFC 26px 52px);
+        radial-gradient(circle at 20% 20%, rgba(244, 114, 182, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(254, 240, 138, 0.65) 0%, transparent 60%),
+        linear-gradient(180deg, #FDF2F8 0%, #FCE7F3 45%, #E0F2FE 100%);
     }
     .tv-screen.temple-mode {
       background:
         radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.22) 0%, transparent 55%),
         linear-gradient(180deg, #0F172A 0%, #1E293B 65%, #334155 100%);
+    }
+
+    /* 7人組アイドル（スイーツジッパー）のピョンピョン跳ねるアニメーション */
+    .idol-member {
+      animation: idolBounce 0.55s ease-in-out infinite alternate;
+    }
+    .idol-member:nth-child(even) { animation-delay: 0.27s; }
+    @keyframes idolBounce {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(-6px); }
+    }
+    .confetti-float {
+      animation: confettiTwinkle 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes confettiTwinkle {
+      0%   { opacity: 0.55; transform: translateY(0) scale(0.92); }
+      100% { opacity: 1;    transform: translateY(-4px) scale(1.1); }
     }
 
     .tv-stage-svg {
@@ -418,7 +437,7 @@
     }
     .mega-clock-box.steam-blind .steam-blind-cover { opacity: 1; }
 
-    /* ===== 干支（2026午・馬 / 2027未・羊）の時計隠し通過レイヤー ===== */
+    /* ===== 干支（2026午・馬 / 2027未・羊）のSVGイラスト時計隠し通過レイヤー ===== */
     .zodiac-layer {
       position: absolute;
       inset: 0;
@@ -431,80 +450,61 @@
       position: absolute;
       top: 50%;
       left: 0;
-      transform: translate(-130%, -50%);
+      transform: translate(-150%, -50%);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
+      gap: 4px;
       pointer-events: none;
       opacity: 0;
     }
 
-    /* 2026年・馬（高速ダッシュ＋砂煙で時計を一瞬隠す） */
-    .zodiac-horse {
-      background: linear-gradient(90deg, #7C2D12 0%, #B45309 65%, #F59E0B 100%);
-      border: 2.5px solid #FEF08A;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.65);
-      color: #FFFBEB;
-    }
-    .zodiac-horse .z-emoji {
-      font-size: clamp(28px, 8vw, 38px);
-      line-height: 1;
-      display: inline-block;
-      transform: scaleX(-1); /* 右向きに駆け抜ける */
-    }
-    .zodiac-horse .z-cry {
-      font-size: 13px;
-      font-weight: 900;
-      color: #FEF08A;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-    }
-    .zodiac-horse .z-dust {
-      font-size: 18px;
-      opacity: 0.9;
-    }
-    .zodiac-horse.dash-r {
-      animation: horseDashRight 1.15s cubic-bezier(0.25, 0.7, 0.45, 1) forwards;
-    }
-    @keyframes horseDashRight {
-      0%   { opacity: 1; transform: translate(-120%, -50%) rotate(-3deg); }
-      50%  { opacity: 1; transform: translate(45%, -54%) rotate(2deg); }
-      100% { opacity: 1; transform: translate(260%, -50%) rotate(-2deg); }
+    .zodiac-svg {
+      display: block;
+      height: clamp(54px, 11dvh, 76px);
+      width: auto;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
     }
 
-    /* 2027年・羊（大きなモコモコ雲でのんびり歩いて数秒しっかり時計を隠す） */
-    .zodiac-sheep {
-      background: radial-gradient(circle at 30% 40%, #FFFFFF 0%, #F1F5F9 70%, #E2E8F0 100%);
-      border: 3px solid #CBD5E1;
-      box-shadow:
-        -12px -4px 0 6px #FFFFFF,
-        12px -4px 0 6px #FFFFFF,
-        0 6px 16px rgba(0,0,0,0.5);
-      color: #1E293B;
-      padding: 8px 20px;
-    }
-    .zodiac-sheep .z-emoji {
-      font-size: clamp(30px, 8.5vw, 40px);
-      line-height: 1;
-      display: inline-block;
-    }
-    .zodiac-sheep .z-cry {
+    .zodiac-speech {
       font-size: 13px;
       font-weight: 900;
-      color: #0F172A;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
     }
+    .zodiac-horse .zodiac-speech {
+      background: #FEF08A;
+      color: #7C2D12;
+      border: 2px solid #EA580C;
+    }
+    .zodiac-sheep .zodiac-speech {
+      background: #FFFFFF;
+      color: #1E293B;
+      border: 2px solid #94A3B8;
+    }
+
+    /* 馬（2026年・午）：高速ダッシュで左→右へ駆け抜ける */
+    .zodiac-horse.dash-r {
+      animation: horseDashRight 1.2s cubic-bezier(0.25, 0.7, 0.45, 1) forwards;
+    }
+    @keyframes horseDashRight {
+      0%   { opacity: 1; transform: translate(-130%, -50%) rotate(-3deg); }
+      45%  { opacity: 1; transform: translate(55%, -55%) rotate(2deg); }
+      100% { opacity: 1; transform: translate(270%, -50%) rotate(-2deg); }
+    }
+
+    /* 羊（2027年・未）：のんびりモコモコ右→左へ歩いて時計をしっかり隠す */
     .zodiac-sheep.walk-l {
       animation: sheepWalkLeft 3.4s linear forwards;
     }
     @keyframes sheepWalkLeft {
-      0%   { opacity: 1; transform: translate(230%, -50%); }
-      20%  { opacity: 1; transform: translate(145%, -54%); }
+      0%   { opacity: 1; transform: translate(240%, -50%); }
+      20%  { opacity: 1; transform: translate(155%, -54%); }
       40%  { opacity: 1; transform: translate(85%, -47%); }
-      60%  { opacity: 1; transform: translate(30%, -54%); }
-      80%  { opacity: 1; transform: translate(-35%, -47%); }
-      100% { opacity: 1; transform: translate(-135%, -50%); }
+      60%  { opacity: 1; transform: translate(25%, -54%); }
+      80%  { opacity: 1; transform: translate(-45%, -47%); }
+      100% { opacity: 1; transform: translate(-145%, -50%); }
     }
 
     /* 2026→2027 干支バトンタッチ字幕 */
@@ -993,14 +993,84 @@
 
           <div class="tv-screen" id="tvScreen">
             <svg class="tv-stage-svg" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <!-- スイーツジッパー（7色パステル×ビビッド衣装のアイドル紅白ステージ） -->
               <g id="svgKohaku">
-                <polygon points="80,0 140,0 190,130 30,130" fill="rgba(254,240,138,0.22)"/>
-                <polygon points="260,0 320,0 370,130 210,130" fill="rgba(254,240,138,0.22)"/>
-                <circle cx="200" cy="46" r="13" fill="#1E293B"/>
-                <path d="M170 112 C172 68, 228 68, 230 112 Z" fill="#991B1B" stroke="#FACC15" stroke-width="2.5"/>
-                <path d="M188 68 L200 84 L212 68" fill="#FEF08A"/>
-                <line x1="214" y1="54" x2="214" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
-                <circle cx="214" cy="52" r="4" fill="#CBD5E1"/>
+                <!-- スポットライト＆ステージ床 -->
+                <polygon points="40,0 110,0 165,120 0,120" fill="rgba(244,114,182,0.22)"/>
+                <polygon points="290,0 360,0 400,120 235,120" fill="rgba(56,189,248,0.22)"/>
+                <polygon points="155,0 245,0 285,120 115,120" fill="rgba(254,240,138,0.32)"/>
+                <rect x="0" y="96" width="400" height="34" fill="#FFFFFF" opacity="0.72"/>
+                <line x1="0" y1="96" x2="400" y2="96" stroke="#F472B6" stroke-width="2.5"/>
+
+                <!-- ハート・星・紙吹雪 -->
+                <g class="confetti-float">
+                  <path d="M46 26 C46 21, 52 21, 52 26 C52 21, 58 21, 58 26 C58 31, 52 35, 52 35 C52 35, 46 31, 46 26 Z" fill="#F472B6"/>
+                  <path d="M342 24 C342 19, 348 19, 348 24 C348 19, 354 19, 354 24 C354 29, 348 33, 348 33 C348 33, 342 29, 342 24 Z" fill="#FB7185"/>
+                  <polygon points="105,14 108,21 115,21 109,25 111,32 105,28 99,32 101,25 95,21 102,21" fill="#FACC15"/>
+                  <polygon points="296,12 299,19 306,19 300,23 302,30 296,26 290,30 292,23 286,19 293,19" fill="#38BDF8"/>
+                  <rect x="155" y="16" width="7" height="4" rx="1" fill="#34D399" transform="rotate(25 155 16)"/>
+                  <rect x="242" y="18" width="7" height="4" rx="1" fill="#A855F7" transform="rotate(-20 242 18)"/>
+                  <circle cx="200" cy="14" r="3.5" fill="#FB923C"/>
+                </g>
+
+                <!-- 7人のアイドル（ミント・オレンジ・紫・ピンク・赤・黄・水色） -->
+                <!-- 1: ミント -->
+                <g class="idol-member">
+                  <circle cx="56" cy="54" r="8.5" fill="#FDE1C3"/>
+                  <path d="M47 52 C48 43, 64 43, 65 52 Z" fill="#451A03"/>
+                  <path d="M51 43 L56 46 L61 43 L59 48 L53 48 Z" fill="#34D399"/>
+                  <path d="M44 90 L50 63 L62 63 L68 90 Z" fill="#34D399" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="52" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="60" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
+                <!-- 2: オレンジ -->
+                <g class="idol-member">
+                  <circle cx="104" cy="52" r="8.5" fill="#FDE1C3"/>
+                  <path d="M95 50 C96 41, 112 41, 113 50 Z" fill="#78350F"/>
+                  <path d="M99 41 L104 44 L109 41 L107 46 L101 46 Z" fill="#FB923C"/>
+                  <path d="M92 90 L98 61 L110 61 L116 90 Z" fill="#FB923C" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="100" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="108" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
+                <!-- 3: パープル -->
+                <g class="idol-member">
+                  <circle cx="152" cy="50" r="8.8" fill="#FDE1C3"/>
+                  <path d="M143 48 C144 39, 160 39, 161 48 Z" fill="#1E293B"/>
+                  <path d="M147 39 L152 42 L157 39 L155 44 L149 44 Z" fill="#A855F7"/>
+                  <path d="M140 90 L146 60 L158 60 L164 90 Z" fill="#A855F7" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="148" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="156" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
+                <!-- 4: センター・ピンク（少し大きめ＆両手広げ） -->
+                <g class="idol-member">
+                  <circle cx="200" cy="46" r="9.8" fill="#FDE1C3"/>
+                  <path d="M190 44 C191 34, 209 34, 210 44 Z" fill="#5C2D16"/>
+                  <path d="M193 33 L200 37 L207 33 L205 40 L195 40 Z" fill="#F472B6" stroke="#FFFFFF" stroke-width="1"/>
+                  <path d="M185 90 L192 57 L208 57 L215 90 Z" fill="#F472B6" stroke="#FFFFFF" stroke-width="2"/>
+                  <path d="M188 74 Q200 80 212 74" stroke="#FEF08A" stroke-width="2" fill="none"/>
+                  <circle cx="195" cy="95" r="2.4" fill="#FDE1C3"/><circle cx="205" cy="95" r="2.4" fill="#FDE1C3"/>
+                </g>
+                <!-- 5: レッド -->
+                <g class="idol-member">
+                  <circle cx="248" cy="50" r="8.8" fill="#FDE1C3"/>
+                  <path d="M239 48 C240 39, 256 39, 257 48 Z" fill="#451A03"/>
+                  <path d="M243 39 L248 42 L253 39 L251 44 L245 44 Z" fill="#EF4444"/>
+                  <path d="M236 90 L242 60 L254 60 L260 90 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="244" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="252" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
+                <!-- 6: イエロー -->
+                <g class="idol-member">
+                  <circle cx="296" cy="52" r="8.5" fill="#FDE1C3"/>
+                  <path d="M287 50 C288 41, 304 41, 305 50 Z" fill="#92400E"/>
+                  <path d="M291 41 L296 44 L301 41 L299 46 L293 46 Z" fill="#FACC15"/>
+                  <path d="M284 90 L290 61 L302 61 L308 90 Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="292" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="300" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
+                <!-- 7: 水色 -->
+                <g class="idol-member">
+                  <circle cx="344" cy="54" r="8.5" fill="#FDE1C3"/>
+                  <path d="M335 52 C336 43, 352 43, 353 52 Z" fill="#1E293B"/>
+                  <path d="M339 43 L344 46 L349 43 L347 48 L341 48 Z" fill="#38BDF8"/>
+                  <path d="M332 90 L338 63 L350 63 L356 90 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+                  <circle cx="340" cy="95" r="2.2" fill="#FDE1C3"/><circle cx="348" cy="95" r="2.2" fill="#FDE1C3"/>
+                </g>
               </g>
               <g id="svgTemple" style="display:none;">
                 <rect x="85" y="14" width="230" height="9" fill="#475569"/>
@@ -1040,17 +1110,70 @@
           <div class="mega-clock-text" id="clockText">23:59:38</div>
           <div class="mega-clock-cover" id="clockCover">🚨 速報：まもなく新年！（※録画）</div>
           <div class="steam-blind-cover" id="steamBlindCover">💨 吹きこぼれ湯気で時計が見えない！！</div>
-          <!-- 干支（2026午・馬 / 2027未・羊）お邪魔通過レイヤー -->
+          <!-- 干支（2026午・馬 / 2027未・羊）お邪魔SVG通過レイヤー -->
           <div class="zodiac-layer" aria-hidden="true">
-            <div class="baton-banner" id="batonBanner">🐎 2026午 → 2027未 🐑 バトンタッチ！</div>
+            <div class="baton-banner" id="batonBanner">2026午 → 2027未 干支バトンタッチ！</div>
+
+            <!-- 馬（2026年・午）SVGイラスト ＋「ヒヒーン！」 -->
             <div class="zodiac-runner zodiac-horse" id="zodiacHorse">
-              <span class="z-dust">💨💨</span>
-              <span class="z-cry">ヒヒーン！2026午</span>
-              <span class="z-emoji">🐎</span>
+              <svg class="zodiac-svg" viewBox="0 0 135 80" aria-hidden="true">
+                <!-- 砂煙 -->
+                <circle cx="14" cy="64" r="9" fill="#E2E8F0" opacity="0.78"/>
+                <circle cx="26" cy="60" r="7" fill="#F8FAFC" opacity="0.85"/>
+                <!-- しっぽ -->
+                <path d="M34 36 C20 34, 14 48, 22 56 C26 48, 32 45, 38 43 Z" fill="#451A03"/>
+                <!-- 走る後ろ脚 -->
+                <path d="M44 50 L28 68 L33 72 L49 54 Z" fill="#9A3412"/>
+                <path d="M52 52 L44 72 L50 74 L58 54 Z" fill="#7C2D12"/>
+                <!-- 胴体（栗毛） -->
+                <ellipse cx="66" cy="43" rx="30" ry="15" fill="#B45309" stroke="#7C2D12" stroke-width="2"/>
+                <!-- 走る前脚 -->
+                <path d="M84 48 L104 64 L99 69 L80 54 Z" fill="#9A3412"/>
+                <path d="M78 52 L88 73 L94 71 L85 50 Z" fill="#7C2D12"/>
+                <!-- 首＆頭（右向き） -->
+                <path d="M84 36 L96 14 L112 18 L124 30 L118 39 L104 36 L94 46 Z" fill="#B45309" stroke="#7C2D12" stroke-width="2"/>
+                <!-- たてがみ -->
+                <path d="M84 34 C84 22, 92 14, 100 13 C95 21, 93 28, 92 36 Z" fill="#451A03"/>
+                <!-- 耳 -->
+                <polygon points="99,15 103,5 108,16" fill="#9A3412" stroke="#7C2D12" stroke-width="1.5"/>
+                <!-- 白い鼻すじ＆目 -->
+                <path d="M113 21 L122 31 L118 35 L110 25 Z" fill="#FEF3C7"/>
+                <circle cx="107" cy="24" r="2.6" fill="#1E293B"/>
+                <circle cx="107.8" cy="23.2" r="0.9" fill="#FFFFFF"/>
+              </svg>
+              <span class="zodiac-speech">ヒヒーン！</span>
             </div>
+
+            <!-- 羊（2027年・未）SVGイラスト ＋「メェ〜」 -->
             <div class="zodiac-runner zodiac-sheep" id="zodiacSheep">
-              <span class="z-emoji">🐑</span>
-              <span class="z-cry">メェ〜…2027未</span>
+              <span class="zodiac-speech">メェ〜</span>
+              <svg class="zodiac-svg" viewBox="0 0 130 80" aria-hidden="true">
+                <!-- 短い4本の脚 -->
+                <rect x="44" y="56" width="8" height="17" rx="4" fill="#64748B"/>
+                <rect x="58" y="57" width="8" height="17" rx="4" fill="#475569"/>
+                <rect x="82" y="56" width="8" height="17" rx="4" fill="#64748B"/>
+                <rect x="96" y="57" width="8" height="17" rx="4" fill="#475569"/>
+                <!-- モコモコの白い羊毛ボディ（大きめで時計をしっかり隠す！） -->
+                <g fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2">
+                  <circle cx="52" cy="40" r="18"/>
+                  <circle cx="72" cy="34" r="20"/>
+                  <circle cx="94" cy="38" r="19"/>
+                  <circle cx="106" cy="46" r="14"/>
+                  <circle cx="60" cy="50" r="16"/>
+                  <circle cx="84" cy="50" r="17"/>
+                </g>
+                <!-- 羊の顔（左向き） -->
+                <ellipse cx="32" cy="42" rx="16" ry="13" fill="#FDE6C4" stroke="#D4A373" stroke-width="2"/>
+                <!-- 頭のモコモコ前髪 -->
+                <circle cx="34" cy="28" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <circle cx="42" cy="31" r="7" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <!-- 垂れ耳 -->
+                <ellipse cx="44" cy="42" rx="7" ry="4.5" fill="#F5D0A9" stroke="#D4A373" stroke-width="1.5" transform="rotate(24 44 42)"/>
+                <!-- くりくり目＆ニコニコ口 -->
+                <circle cx="26" cy="40" r="2.4" fill="#1E293B"/>
+                <circle cx="25.3" cy="39.2" r="0.8" fill="#FFFFFF"/>
+                <path d="M21 47 Q25 50 29 47" stroke="#92400E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              </svg>
             </div>
           </div>
         </div>
@@ -1470,9 +1593,9 @@
         const early108 = Math.random() < 0.55;
         const flashVariant = Math.floor(Math.random() * 2);
 
-        events.push({ at: 1.5, type: 'telop', prog: '紅白歌合戦クライマックス', text: '大物歌手が熱唱中！「まもなく年越しだ〜！」', note: '※まだ20秒あります', name: '紅白の煽りテロップ' });
+        events.push({ at: 1.5, type: 'telop', prog: '紅白SP｜スイーツジッパー', text: '🎀 スイーツジッパー熱唱！「わたしの一番かわいい年越しそば〜♡」', note: 'NEW KAWAII〜！', name: 'スイーツジッパーのNEW KAWAII煽り' });
         events.push({ at: 4.0, type: 'bell', count: 103, name: '除夜の鐘（103回目）' });
-        events.push({ at: 7.2, type: 'telop', prog: '紅白歌合戦クライマックス', text: 'ただいま23時59分58秒…！？（※特大時計とは別）', note: '※録画映像です', name: '「録画映像」時刻フェイク' });
+        events.push({ at: 7.2, type: 'telop', prog: '紅白SP｜スイーツジッパー', text: '✨ NEW KAWAII〜！！ただいま23時59分58秒…！？（※特大時計とは別）', note: '※録画映像です', name: 'スイーツジッパー録画カウントダウン' });
         events.push({ at: 8.4, type: 'bell', count: 104, name: '除夜の鐘（104回目）' });
         // 残り約13秒：2026年・馬（午）が高速ダッシュで時計を横切る！
         events.push({ at: 9.0, type: 'zodiac-horse', name: '2026午（馬）の高速ダッシュ妨害' });
@@ -1912,8 +2035,8 @@
         tvScreen.classList.remove('temple-mode');
         svgKohaku.style.display = '';
         svgTemple.style.display = 'none';
-        tvProg.textContent = '紅白＆ゆく年くる年SP';
-        tvTelopMain.textContent = '年越しまであと22秒！吹きこぼれに気をつけろ！';
+        tvProg.textContent = '紅白SP｜スイーツジッパー';
+        tvTelopMain.textContent = '🎀 スイーツジッパー登場！NEW KAWAIIカウントダウン開幕♡';
         tvTelopNote.textContent = '';
         bellOverlay.classList.remove('ringing');
         goldFlash.classList.remove('fire');
