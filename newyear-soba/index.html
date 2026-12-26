@@ -418,6 +418,121 @@
     }
     .mega-clock-box.steam-blind .steam-blind-cover { opacity: 1; }
 
+    /* ===== 干支（2026午・馬 / 2027未・羊）の時計隠し通過レイヤー ===== */
+    .zodiac-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .zodiac-runner {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translate(-130%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* 2026年・馬（高速ダッシュ＋砂煙で時計を一瞬隠す） */
+    .zodiac-horse {
+      background: linear-gradient(90deg, #7C2D12 0%, #B45309 65%, #F59E0B 100%);
+      border: 2.5px solid #FEF08A;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+      color: #FFFBEB;
+    }
+    .zodiac-horse .z-emoji {
+      font-size: clamp(28px, 8vw, 38px);
+      line-height: 1;
+      display: inline-block;
+      transform: scaleX(-1); /* 右向きに駆け抜ける */
+    }
+    .zodiac-horse .z-cry {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FEF08A;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+    }
+    .zodiac-horse .z-dust {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    .zodiac-horse.dash-r {
+      animation: horseDashRight 1.15s cubic-bezier(0.25, 0.7, 0.45, 1) forwards;
+    }
+    @keyframes horseDashRight {
+      0%   { opacity: 1; transform: translate(-120%, -50%) rotate(-3deg); }
+      50%  { opacity: 1; transform: translate(45%, -54%) rotate(2deg); }
+      100% { opacity: 1; transform: translate(260%, -50%) rotate(-2deg); }
+    }
+
+    /* 2027年・羊（大きなモコモコ雲でのんびり歩いて数秒しっかり時計を隠す） */
+    .zodiac-sheep {
+      background: radial-gradient(circle at 30% 40%, #FFFFFF 0%, #F1F5F9 70%, #E2E8F0 100%);
+      border: 3px solid #CBD5E1;
+      box-shadow:
+        -12px -4px 0 6px #FFFFFF,
+        12px -4px 0 6px #FFFFFF,
+        0 6px 16px rgba(0,0,0,0.5);
+      color: #1E293B;
+      padding: 8px 20px;
+    }
+    .zodiac-sheep .z-emoji {
+      font-size: clamp(30px, 8.5vw, 40px);
+      line-height: 1;
+      display: inline-block;
+    }
+    .zodiac-sheep .z-cry {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+    .zodiac-sheep.walk-l {
+      animation: sheepWalkLeft 3.4s linear forwards;
+    }
+    @keyframes sheepWalkLeft {
+      0%   { opacity: 1; transform: translate(230%, -50%); }
+      20%  { opacity: 1; transform: translate(145%, -54%); }
+      40%  { opacity: 1; transform: translate(85%, -47%); }
+      60%  { opacity: 1; transform: translate(30%, -54%); }
+      80%  { opacity: 1; transform: translate(-35%, -47%); }
+      100% { opacity: 1; transform: translate(-135%, -50%); }
+    }
+
+    /* 2026→2027 干支バトンタッチ字幕 */
+    .baton-banner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(90deg, rgba(124,45,18,0.86), rgba(217,119,6,0.92), rgba(15,23,42,0.88));
+      color: #FEF08A;
+      font-size: clamp(14px, 4.2vw, 19px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .baton-banner.show {
+      animation: batonPop 2.1s ease-in-out forwards;
+    }
+    @keyframes batonPop {
+      0%   { opacity: 0; transform: scale(0.92); }
+      18%  { opacity: 1; transform: scale(1.02); }
+      80%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.03); }
+    }
+
     /* ===== 3段目：ぐつぐつ年越しそば鍋＆吹きこぼれ危険度ゲージ ===== */
     .pot-area {
       min-height: 0;
@@ -925,6 +1040,19 @@
           <div class="mega-clock-text" id="clockText">23:59:38</div>
           <div class="mega-clock-cover" id="clockCover">🚨 速報：まもなく新年！（※録画）</div>
           <div class="steam-blind-cover" id="steamBlindCover">💨 吹きこぼれ湯気で時計が見えない！！</div>
+          <!-- 干支（2026午・馬 / 2027未・羊）お邪魔通過レイヤー -->
+          <div class="zodiac-layer" aria-hidden="true">
+            <div class="baton-banner" id="batonBanner">🐎 2026午 → 2027未 🐑 バトンタッチ！</div>
+            <div class="zodiac-runner zodiac-horse" id="zodiacHorse">
+              <span class="z-dust">💨💨</span>
+              <span class="z-cry">ヒヒーン！2026午</span>
+              <span class="z-emoji">🐎</span>
+            </div>
+            <div class="zodiac-runner zodiac-sheep" id="zodiacSheep">
+              <span class="z-emoji">🐑</span>
+              <span class="z-cry">メェ〜…2027未</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1277,6 +1405,9 @@
       const clockText = document.getElementById('clockText');
       const clockCover = document.getElementById('clockCover');
       const clockHintRight = document.getElementById('clockHintRight');
+      const zodiacHorse = document.getElementById('zodiacHorse');
+      const zodiacSheep = document.getElementById('zodiacSheep');
+      const batonBanner = document.getElementById('batonBanner');
       const tvScreen = document.getElementById('tvScreen');
       const svgKohaku = document.getElementById('svgKohaku');
       const svgTemple = document.getElementById('svgTemple');
@@ -1343,6 +1474,8 @@
         events.push({ at: 4.0, type: 'bell', count: 103, name: '除夜の鐘（103回目）' });
         events.push({ at: 7.2, type: 'telop', prog: '紅白歌合戦クライマックス', text: 'ただいま23時59分58秒…！？（※特大時計とは別）', note: '※録画映像です', name: '「録画映像」時刻フェイク' });
         events.push({ at: 8.4, type: 'bell', count: 104, name: '除夜の鐘（104回目）' });
+        // 残り約13秒：2026年・馬（午）が高速ダッシュで時計を横切る！
+        events.push({ at: 9.0, type: 'zodiac-horse', name: '2026午（馬）の高速ダッシュ妨害' });
 
         if (flashVariant === 0) {
           events.push({ at: 11.4, type: 'flash', main: '結果発表〜〜！！', sub: '※まだ23時59分49秒です！', name: '「結果発表〜！」金色フラッシュ' });
@@ -1350,10 +1483,16 @@
           events.push({ at: 11.8, type: 'flash', main: '3・2・1・ハッピーニューイヤー！', sub: '※昨年のリハーサル映像です', name: '「昨年リハーサル」ニセ年越し' });
         }
 
+        // 残り約9秒：2027年・羊（未）がのんびりモコモコ歩いて時計を隠す！
+        events.push({ at: 12.6, type: 'zodiac-sheep', name: '2027未（羊）ののんびり時計隠し' });
+
         events.push({ at: 13.6, type: 'bell', count: 105, name: '除夜の鐘・変則連打（105回目）' });
         events.push({ at: 14.5, type: 'bell', count: 106, name: '除夜の鐘・変則連打（106回目）' });
         events.push({ at: 15.5, type: 'telop', prog: 'ゆく年くる年・生中継', text: '速報：除夜の鐘がまさかの高速連打モードに突入！', note: 'リズムに騙されるな', name: '除夜の鐘・高速連打' });
         events.push({ at: 16.6, type: 'bell', count: 107, name: '除夜の鐘・変則連打（107回目）' });
+
+        // 残り約3.6秒：2026→2027 干支バトンタッチすれ違い演出！
+        events.push({ at: 18.4, type: 'zodiac-baton', name: '干支バトンタッチ（2026午→2027未）' });
 
         if (early108) {
           events.push({ at: 20.3, type: 'bell', count: 108, name: '「除夜の鐘108回目」早鳴りフェイク' });
@@ -1452,6 +1591,24 @@
 
           if (flashTimeout) clearTimeout(flashTimeout);
           flashTimeout = setTimeout(() => goldFlash.classList.remove('fire'), 1200);
+        } else if (ev.type === 'zodiac-horse') {
+          zodiacHorse.classList.remove('dash-r');
+          void zodiacHorse.offsetWidth;
+          zodiacHorse.classList.add('dash-r');
+          playStirSfx();
+        } else if (ev.type === 'zodiac-sheep') {
+          zodiacSheep.classList.remove('walk-l');
+          void zodiacSheep.offsetWidth;
+          zodiacSheep.classList.add('walk-l');
+        } else if (ev.type === 'zodiac-baton') {
+          zodiacHorse.classList.remove('dash-r');
+          zodiacSheep.classList.remove('walk-l');
+          batonBanner.classList.remove('show');
+          void batonBanner.offsetWidth;
+          zodiacHorse.classList.add('dash-r');
+          zodiacSheep.classList.add('walk-l');
+          batonBanner.classList.add('show');
+          playFakeFanfare();
         }
       }
 
@@ -1579,6 +1736,9 @@
         stirBtn.classList.remove('urgent-glow');
 
         clockBox.classList.remove('blur-light', 'blur-heavy', 'glitch', 'covered', 'steam-blind');
+        zodiacHorse.classList.remove('dash-r');
+        zodiacSheep.classList.remove('walk-l');
+        batonBanner.classList.remove('show');
         clockText.textContent = formatGameTime(elapsed, true);
         potArea.classList.add('draining');
         showPotSfx('ザッ！！');
@@ -1757,6 +1917,9 @@
         tvTelopNote.textContent = '';
         bellOverlay.classList.remove('ringing');
         goldFlash.classList.remove('fire');
+        zodiacHorse.classList.remove('dash-r');
+        zodiacSheep.classList.remove('walk-l');
+        batonBanner.classList.remove('show');
         boilFill.style.width = '15%';
         boilCountTag.textContent = '吹きこぼれ：0回';
 
