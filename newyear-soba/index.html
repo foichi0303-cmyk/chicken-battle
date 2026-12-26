@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8B1E1E" />
+  <title>年越しそば・0時00分ピッタリ茹で上げチャレンジ！</title>
+  <style>
+    :root {
+      --red-jp: #C81D25;
+      --red-dark: #7F1218;
+      --gold: #F5B82E;
+      --gold-light: #FEF08A;
+      --cream-wa: #FAF5EB;
+      --ink-dark: #231D1A;
+      --ink-muted: #6B615A;
+      --water-blue: #0284C7;
+      --water-dark: #0369A1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      background: radial-gradient(circle at top, #23152A 0%, #0A0D18 100%);
+      color: var(--ink-dark);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+    }
+
+    /* スマホ縦画面シェル */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream-wa);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    /* 紅白＆ゴールドの和風トップライン */
+    .kohaku-line {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+      height: 5px;
+      flex-shrink: 0;
+    }
+    .kohaku-line i:nth-child(odd)  { background: var(--red-jp); }
+    .kohaku-line i:nth-child(even) { background: #FFFFFF; }
+    .kohaku-line i:nth-child(3)    { background: var(--gold); }
+
+    /* 4段グリッド（テレビ26% / 特大時計19% / 鍋＆危険度31% / 2ボタン24%） */
+    .main-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 26fr 19fr 31fr 24fr;
+      overflow: hidden;
+    }
+
+    /* ===== 1段目：テレビ画面＆除夜の鐘エリア ===== */
+    .tv-area {
+      min-height: 0;
+      height: 100%;
+      padding: 5px 8px 4px;
+      background: linear-gradient(180deg, #1E1B2E 0%, #111322 100%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tv-frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: #0B0F1D;
+      border: 2.5px solid #475569;
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.85);
+    }
+    .tv-frame.shake-hard {
+      animation: tvShake 0.4s ease;
+    }
+    @keyframes tvShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-4px, 2px); }
+      40% { transform: translate(4px, -2px); }
+      60% { transform: translate(-3px, -1px); }
+      80% { transform: translate(3px, 1px); }
+    }
+
+    .tv-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 7px;
+      background: rgba(10, 14, 28, 0.9);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      z-index: 6;
+      flex-shrink: 0;
+    }
+
+    .tv-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .live-badge {
+      background: var(--red-jp);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    .tv-prog {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #FEF08A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mute-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border-radius: 6px;
+      width: 26px;
+      height: 21px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .mute-btn:active { transform: scale(0.92); }
+
+    .tv-screen {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(250, 204, 21, 0.35) 0%, transparent 55%),
+        repeating-linear-gradient(90deg, #B91C1C 0 26px, #F8FAFC 26px 52px);
+    }
+    .tv-screen.temple-mode {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(251, 191, 36, 0.22) 0%, transparent 55%),
+        linear-gradient(180deg, #0F172A 0%, #1E293B 65%, #334155 100%);
+    }
+
+    .tv-stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 除夜の鐘の波紋＆大字幕 */
+    .bell-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .bell-overlay.ringing { opacity: 1; }
+    .bell-ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(254, 240, 138, 0.85);
+      opacity: 0;
+    }
+    .bell-overlay.ringing .bell-ripple {
+      animation: rippleOut 1.1s ease-out forwards;
+    }
+    @keyframes rippleOut {
+      0%   { transform: scale(0.5); opacity: 0.95; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+    .bell-caption {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: clamp(18px, 3dvh, 25px);
+      font-weight: 900;
+      color: #FEF08A;
+      text-shadow: 0 2px 0 #7C2D12, 0 0 14px rgba(0, 0, 0, 0.95);
+      letter-spacing: 0.08em;
+    }
+
+    /* 金色フラッシュフェイク */
+    .gold-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FEF08A 0%, #F59E0B 60%, #DC2626 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .gold-flash.fire { animation: flashBang 1.15s ease-out forwards; }
+    @keyframes flashBang {
+      0%   { opacity: 0; transform: scale(0.88); }
+      15%  { opacity: 0.96; transform: scale(1.02); }
+      75%  { opacity: 0.92; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+    .gold-flash-text {
+      font-size: clamp(20px, 3.2dvh, 26px);
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 3px 0 #991B1B, 0 0 14px rgba(0,0,0,0.7);
+      text-align: center;
+      padding: 0 8px;
+    }
+    .gold-flash-sub {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #7C2D12;
+      background: rgba(255,255,255,0.9);
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .tv-telop-bar {
+      position: relative;
+      z-index: 5;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(127, 29, 29, 0.9));
+      border-top: 2px solid var(--gold);
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tv-telop-main {
+      font-size: clamp(11px, 1.65dvh, 13px);
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.22;
+      flex: 1;
+    }
+    .tv-telop-note {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+
+    /* ===== 2段目：特大デジタル時計ドック（中央配置・LED風） ===== */
+    .clock-dock {
+      min-height: 0;
+      height: 100%;
+      padding: 5px 10px 5px;
+      background: linear-gradient(180deg, #111322 0%, #1F2437 100%);
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .clock-header-hint {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #CBD5E1;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+    .clock-header-hint strong { color: #FDE047; }
+
+    .mega-clock-box {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: linear-gradient(180deg, #020617 0%, #0B1120 100%);
+      border: 2.5px solid #475569;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 4px 14px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.45);
+    }
+
+    .mega-clock-text {
+      font-family: "Courier New", ui-monospace, SFMono-Regular, monospace;
+      font-size: clamp(2.4rem, 11.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #FFEDD5;
+      text-shadow:
+        0 0 10px rgba(251, 146, 60, 0.9),
+        0 0 24px rgba(234, 88, 12, 0.55);
+      font-variant-numeric: tabular-nums;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* 特大時計への妨害（モヤ・ノイズ・速報被せ・吹きこぼれ湯気） */
+    .mega-clock-box.blur-light .mega-clock-text {
+      filter: blur(4px);
+      opacity: 0.8;
+    }
+    .mega-clock-box.blur-heavy .mega-clock-text {
+      filter: blur(11px);
+      opacity: 0.32;
+    }
+    .mega-clock-box.glitch .mega-clock-text {
+      animation: clockGlitch 0.15s infinite;
+      color: #FCA5A5;
+    }
+    @keyframes clockGlitch {
+      0%   { transform: translate(0, 0); }
+      33%  { transform: translate(-3px, 1px); }
+      66%  { transform: translate(3px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .mega-clock-cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #D97706 0%, #DC2626 50%, #D97706 100%);
+      color: #FFFFFF;
+      font-size: clamp(14px, 4.2vw, 18px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 4;
+    }
+    .mega-clock-box.covered .mega-clock-cover { opacity: 1; }
+
+    /* 吹きこぼれ時の白い湯気カバー（特大時計を曇らせる！） */
+    .steam-blind-cover {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 25% 50%, rgba(255,255,255,0.94) 0%, rgba(241,245,249,0.85) 45%, rgba(226,232,240,0.92) 100%);
+      color: #991B1B;
+      font-size: clamp(14px, 4vw, 17px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 6;
+    }
+    .mega-clock-box.steam-blind .steam-blind-cover { opacity: 1; }
+
+    /* ===== 3段目：ぐつぐつ年越しそば鍋＆吹きこぼれ危険度ゲージ ===== */
+    .pot-area {
+      min-height: 0;
+      height: 100%;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 65%, rgba(251, 146, 60, 0.18) 0%, transparent 58%),
+        linear-gradient(180deg, #F7EFE2 0%, #EADBC4 78%, #374151 78%, #1F2937 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px 4px;
+      overflow: hidden;
+      border-bottom: 2px solid #1F2937;
+    }
+
+    /* 吹きこぼれ危険度ゲージ */
+    .boil-meter-card {
+      width: 100%;
+      background: rgba(255, 253, 249, 0.94);
+      border: 2px solid #DECBB0;
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 6;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .boil-meter-card.danger {
+      border-color: #EF4444;
+      background: #FEF2F2;
+      animation: pulseWarn 0.4s ease-in-out infinite;
+    }
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.015); }
+    }
+
+    .boil-meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .boil-label { color: var(--ink-dark); }
+    .boil-meter-card.danger .boil-label { color: #DC2626; }
+    .boil-count-tag {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--ink-muted);
+    }
+    .boil-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.18);
+    }
+    .boil-fill {
+      height: 100%;
+      width: 15%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38BDF8, #0284C7);
+      transition: width 0.08s linear, background 0.2s ease;
+    }
+    .boil-fill.mid  { background: linear-gradient(90deg, #FACC15, #F97316); }
+    .boil-fill.high { background: linear-gradient(90deg, #F97316, #DC2626); }
+
+    /* 湯気レイヤー */
+    .steam-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .steam-puff {
+      position: absolute;
+      bottom: 34%;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%);
+      animation: steamRise 1.6s ease-out infinite;
+    }
+    .steam-puff:nth-child(1) { left: 32%; animation-delay: 0s; }
+    .steam-puff:nth-child(2) { left: 48%; animation-delay: 0.4s; width: 40px; height: 40px; }
+    .steam-puff:nth-child(3) { left: 62%; animation-delay: 0.8s; }
+    @keyframes steamRise {
+      0%   { transform: translateY(10px) scale(0.6); opacity: 0; }
+      30%  { opacity: 0.85; }
+      100% { transform: translateY(-62px) scale(1.9); opacity: 0; }
+    }
+
+    /* 鍋ステージ */
+    .pot-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: min(260px, 72vw);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+    }
+    .pot-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 145px;
+      display: block;
+      overflow: visible;
+    }
+
+    .chopsticks-group {
+      transform-origin: 185px 25px;
+      transition: transform 0.1s ease;
+    }
+    .pot-area.stirring .chopsticks-group {
+      animation: stirFast 0.28s ease-in-out 2;
+    }
+    @keyframes stirFast {
+      0%   { transform: rotate(-14deg) translateX(-10px); }
+      50%  { transform: rotate(16deg) translateX(12px); }
+      100% { transform: rotate(-14deg) translateX(-10px); }
+    }
+
+    .boil-bubble { animation: potBubble 0.75s ease-in-out infinite; }
+    .boil-bubble:nth-child(2) { animation-delay: 0.22s; }
+    .boil-bubble:nth-child(3) { animation-delay: 0.45s; }
+    .boil-bubble:nth-child(4) { animation-delay: 0.12s; }
+    @keyframes potBubble {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.45; }
+      50%      { transform: translateY(-4px) scale(1.25); opacity: 0.95; }
+    }
+
+    .gas-flame { animation: flameFlicker 0.22s ease-in-out infinite alternate; }
+    @keyframes flameFlicker {
+      0%   { opacity: 0.82; transform: scaleY(0.92); }
+      100% { opacity: 1;    transform: scaleY(1.08); }
+    }
+
+    /* 吹きこぼれ泡あふれエフェクト */
+    .overflow-foam {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .pot-area.boiling-over .overflow-foam {
+      opacity: 1;
+    }
+
+    /* 湯切り「ザッ！！」 */
+    .pot-area.draining .pot-stage {
+      animation: drainLift 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    @keyframes drainLift {
+      0%   { transform: translateY(0) scale(1); }
+      55%  { transform: translateY(-24px) scale(1.06); }
+      100% { transform: translateY(-12px) scale(1.02); }
+    }
+
+    .pot-sfx {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 900;
+      color: #FFFFFF;
+      text-shadow: 0 3px 0 var(--red-jp), 0 0 14px rgba(0,0,0,0.6);
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pot-sfx.pop {
+      animation: sfxPop 0.55s ease-out forwards;
+    }
+    @keyframes sfxPop {
+      0%   { opacity: 0; transform: scale(0.55) rotate(-6deg); }
+      30%  { opacity: 1; transform: scale(1.15) rotate(-2deg); }
+      100% { opacity: 0; transform: scale(1.25) rotate(0deg); }
+    }
+
+    /* ===== 4段目：2つの大きなアクションボタン ===== */
+    .control-area {
+      min-height: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #FAF5EB 0%, #EFE4D2 100%);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-duo {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 9px;
+    }
+
+    .stir-btn {
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid #7DD3FC;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 65%, #0369A1 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #075985, 0 8px 16px rgba(2, 132, 199, 0.3);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    .stir-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #075985;
+    }
+    .stir-btn.urgent-glow {
+      border-color: #FEF08A;
+      animation: urgentStir 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes urgentStir {
+      0%   { box-shadow: 0 6px 0 #075985, 0 0 0 2px rgba(250, 204, 21, 0.6); }
+      100% { box-shadow: 0 6px 0 #075985, 0 0 0 6px rgba(239, 68, 68, 0.85); }
+    }
+
+    .yugiri-btn {
+      width: 100%;
+      height: 100%;
+      border: 2.5px solid #FCA5A5;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #EF4444 0%, #C81D25 60%, #991B1B 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #6B0F14, 0 8px 18px rgba(153, 27, 27, 0.36);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    .yugiri-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #6B0F14;
+    }
+    .stir-btn:disabled, .yugiri-btn:disabled {
+      opacity: 0.52;
+      cursor: default;
+    }
+
+    .btn-icon-big { font-size: clamp(20px, 3dvh, 26px); line-height: 1; }
+    .btn-title { font-size: clamp(14px, 2.2dvh, 18px); font-weight: 900; line-height: 1.15; }
+    .btn-sub   { font-size: 9.5px; font-weight: 800; color: #FEF08A; line-height: 1.1; }
+
+    .control-tip {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ===== モーダル（タイトル＆結果画面） ===== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 16, 30, 0.84);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      transition: opacity 0.22s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .modal-card {
+      width: 100%;
+      max-height: 100%;
+      background: #FFFDF9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #E5D4B8;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+    }
+
+    .hero-box {
+      text-align: center;
+      background: linear-gradient(155deg, #7F1218 0%, #1E1B2E 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 13px 12px;
+      border: 2px solid var(--gold);
+    }
+    .hero-kicker {
+      display: inline-block;
+      background: var(--gold);
+      color: #451A03;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+    .hero-title { margin: 0; font-size: 19.5px; line-height: 1.28; font-weight: 900; }
+    .hero-title span { color: var(--gold-light); }
+
+    .howto-card {
+      background: #FAF5EB;
+      border: 1.5px solid #E5D6BE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.55;
+      text-align: left;
+    }
+    .howto-card strong { color: var(--red-jp); }
+
+    .result-banner {
+      text-align: center;
+      border-radius: 14px;
+      padding: 10px 10px;
+      color: #fff;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #7F1218, #C81D25);
+    }
+    .result-banner.god   { background: linear-gradient(135deg, #B45309, #EA580C, #D97706); border-color: #FEF08A; }
+    .result-banner.great { background: linear-gradient(135deg, #008060, #16A34A); border-color: #86EFAC; }
+    .result-banner.warn  { background: linear-gradient(135deg, #B45309, #92400E); border-color: #FDE68A; }
+    .result-banner.fail  { background: linear-gradient(135deg, #334155, #1E293B); border-color: #94A3B8; }
+
+    .res-badge { font-size: 11px; font-weight: 900; opacity: 0.92; }
+    .res-title { font-size: 20px; font-weight: 900; margin: 2px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .res-soba  { font-size: 11.5px; font-weight: 800; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 7px;
+    }
+    .metric-box {
+      background: #FAF5EB;
+      border: 2px solid #E5D6BE;
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .metric-lbl { font-size: 9.5px; font-weight: 900; color: var(--ink-muted); }
+    .metric-val {
+      font-family: "Courier New", monospace;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--red-jp);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-val.boil-ok { color: #008060; }
+    .metric-sub { font-size: 9.5px; font-weight: 800; color: var(--ink-muted); margin-top: 1px; }
+
+    .trap-report {
+      background: #FFFDF9;
+      border: 1.5px solid #E5D6BE;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.45;
+    }
+    .trap-report strong { color: var(--red-jp); }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #EF4444 0%, #C81D25 100%);
+      box-shadow: 0 4px 0 #7F1218;
+      cursor: pointer;
+    }
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #7F1218; }
+
+    .share-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; }
+    .share-btn {
+      width: 100%;
+      border: 2px solid #008060;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #008060;
+      background: #ECFDF5;
+      box-shadow: 0 2px 0 #A7F3D0;
+      cursor: pointer;
+    }
+    .share-btn:active { transform: translateY(2px); box-shadow: none; }
+    .line-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      background: #06C755;
+      box-shadow: 0 2px 0 #049C43;
+      cursor: pointer;
+    }
+    .line-btn:active { transform: translateY(2px); box-shadow: none; }
+    .share-feedback { font-size: 10.5px; font-weight: 800; color: #008060; text-align: center; min-height: 15px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 紅白＆ゴールドライン -->
+    <div class="kohaku-line" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="main-grid">
+      <!-- ===== 1段目：テレビ画面＆除夜の鐘 ===== -->
+      <section class="tv-area" aria-label="年末特番テレビ画面">
+        <div class="tv-frame" id="tvFrame">
+          <div class="tv-topbar">
+            <div class="tv-left">
+              <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+              <div class="tv-prog" id="tvProg">紅白＆ゆく年くる年SP</div>
+            </div>
+            <button class="mute-btn" id="muteBtn" type="button" aria-label="音量切替">🔊</button>
+          </div>
+
+          <div class="tv-screen" id="tvScreen">
+            <svg class="tv-stage-svg" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g id="svgKohaku">
+                <polygon points="80,0 140,0 190,130 30,130" fill="rgba(254,240,138,0.22)"/>
+                <polygon points="260,0 320,0 370,130 210,130" fill="rgba(254,240,138,0.22)"/>
+                <circle cx="200" cy="46" r="13" fill="#1E293B"/>
+                <path d="M170 112 C172 68, 228 68, 230 112 Z" fill="#991B1B" stroke="#FACC15" stroke-width="2.5"/>
+                <path d="M188 68 L200 84 L212 68" fill="#FEF08A"/>
+                <line x1="214" y1="54" x2="214" y2="112" stroke="#E2E8F0" stroke-width="2.5"/>
+                <circle cx="214" cy="52" r="4" fill="#CBD5E1"/>
+              </g>
+              <g id="svgTemple" style="display:none;">
+                <rect x="85" y="14" width="230" height="9" fill="#475569"/>
+                <rect x="100" y="23" width="12" height="100" fill="#334155"/>
+                <rect x="288" y="23" width="12" height="100" fill="#334155"/>
+                <path d="M180 28 C180 20, 220 20, 220 28 L232 94 L168 94 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+                <line x1="173" y1="60" x2="227" y2="60" stroke="#64748B" stroke-width="2"/>
+                <rect x="234" y="64" width="54" height="9" rx="4.5" fill="#92400E" stroke="#D97706" stroke-width="1.5"/>
+              </g>
+            </svg>
+
+            <div class="bell-overlay" id="bellOverlay">
+              <div class="bell-ripple"></div>
+              <div class="bell-caption" id="bellCaption">ゴーン…（105回目）</div>
+            </div>
+
+            <div class="gold-flash" id="goldFlash">
+              <div class="gold-flash-text" id="goldFlashText">結果発表〜〜！！</div>
+              <div class="gold-flash-sub" id="goldFlashSub">※まだ年越してません！</div>
+            </div>
+
+            <div class="tv-telop-bar">
+              <div class="tv-telop-main" id="tvTelopMain">大晦日の夜…紅白クライマックス！</div>
+              <div class="tv-telop-note" id="tvTelopNote"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 2段目：特大デジタル時計（中央配置・LED風） ===== -->
+      <section class="clock-dock" aria-label="現在時刻">
+        <div class="clock-header-hint">
+          <span>⏱️ 現在時刻（目標：<strong>00:00:00 ピッタリ！</strong>）</span>
+          <span id="clockHintRight">残り10秒から妨害あり</span>
+        </div>
+        <div class="mega-clock-box" id="clockBox">
+          <div class="mega-clock-text" id="clockText">23:59:38</div>
+          <div class="mega-clock-cover" id="clockCover">🚨 速報：まもなく新年！（※録画）</div>
+          <div class="steam-blind-cover" id="steamBlindCover">💨 吹きこぼれ湯気で時計が見えない！！</div>
+        </div>
+      </section>
+
+      <!-- ===== 3段目：ぐつぐつ年越しそば鍋＆吹きこぼれ危険度ゲージ ===== -->
+      <section class="pot-area" id="potArea" aria-label="年越しそばの鍋">
+        <div class="boil-meter-card" id="boilMeterCard">
+          <div class="boil-meter-head">
+            <span class="boil-label" id="boilLabel">🍲 吹きこぼれ危険度：安全</span>
+            <span class="boil-count-tag" id="boilCountTag">吹きこぼれ：0回</span>
+          </div>
+          <div class="boil-track">
+            <div class="boil-fill" id="boilFill" style="width: 15%;"></div>
+          </div>
+        </div>
+
+        <div class="steam-layer" aria-hidden="true">
+          <span class="steam-puff"></span>
+          <span class="steam-puff"></span>
+          <span class="steam-puff"></span>
+        </div>
+
+        <div class="pot-stage">
+          <svg class="pot-svg" viewBox="0 0 280 155" aria-hidden="true">
+            <defs>
+              <linearGradient id="potMetal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#94A3B8"/>
+                <stop offset="30%" stop-color="#E2E8F0"/>
+                <stop offset="65%" stop-color="#CBD5E1"/>
+                <stop offset="100%" stop-color="#64748B"/>
+              </linearGradient>
+            </defs>
+
+            <!-- ガスコンロの青い炎 -->
+            <g class="gas-flame">
+              <path d="M84 142 Q88 128 92 142 Z" fill="#38BDF8"/>
+              <path d="M106 144 Q112 126 118 144 Z" fill="#60A5FA"/>
+              <path d="M134 145 Q140 125 146 145 Z" fill="#38BDF8"/>
+              <path d="M162 144 Q168 126 174 144 Z" fill="#60A5FA"/>
+              <path d="M188 142 Q192 128 196 142 Z" fill="#38BDF8"/>
+            </g>
+
+            <!-- 鍋持ち手 -->
+            <rect x="28" y="68" width="22" height="9" rx="4.5" fill="#475569"/>
+            <rect x="230" y="68" width="22" height="9" rx="4.5" fill="#475569"/>
+
+            <!-- 鍋本体 -->
+            <path d="M44 64 L58 130 C60 138, 220 138, 222 130 L236 64 Z" fill="url(#potMetal)" stroke="#64748B" stroke-width="2.5"/>
+            <ellipse cx="140" cy="64" rx="96" ry="20" fill="#475569" stroke="#CBD5E1" stroke-width="3"/>
+            <ellipse id="potWater" cx="140" cy="66" rx="88" ry="15" fill="#E0F2FE"/>
+
+            <!-- 年越しそば麺 -->
+            <g id="sobaNoodles" stroke="#9C8468" stroke-width="4.5" fill="none" stroke-linecap="round">
+              <path d="M74 64 Q105 54 138 66 T204 64"/>
+              <path d="M80 70 Q114 60 148 72 T198 68"/>
+              <path d="M88 60 Q124 74 162 62 T194 66"/>
+              <path d="M98 74 Q138 64 176 74"/>
+            </g>
+
+            <!-- 沸騰泡 -->
+            <g fill="#FFFFFF" opacity="0.88">
+              <circle class="boil-bubble" cx="95" cy="62" r="4"/>
+              <circle class="boil-bubble" cx="135" cy="70" r="5"/>
+              <circle class="boil-bubble" cx="172" cy="61" r="4.5"/>
+              <circle class="boil-bubble" cx="152" cy="58" r="3.5"/>
+            </g>
+
+            <!-- 吹きこぼれ時の泡あふれ -->
+            <g class="overflow-foam" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1">
+              <circle cx="52" cy="72" r="10"/>
+              <circle cx="64" cy="84" r="7"/>
+              <circle cx="228" cy="72" r="10"/>
+              <circle cx="218" cy="86" r="7"/>
+              <circle cx="140" cy="54" r="14"/>
+              <circle cx="110" cy="56" r="12"/>
+              <circle cx="170" cy="56" r="12"/>
+            </g>
+
+            <!-- 菜箸 -->
+            <g class="chopsticks-group">
+              <line x1="154" y1="64" x2="225" y2="6" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="142" y1="66" x2="210" y2="2" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pot-sfx" id="potSfx">ザッ！！</div>
+      </section>
+
+      <!-- ===== 4段目：2つの大きなアクションボタン ===== -->
+      <section class="control-area" aria-label="操作ボタン">
+        <div class="btn-duo">
+          <button type="button" class="stir-btn" id="stirBtn" disabled>
+            <span class="btn-icon-big">🥢</span>
+            <span class="btn-title">かき混ぜ・さし水</span>
+            <span class="btn-sub">吹きこぼれ防止！</span>
+          </button>
+          <button type="button" class="yugiri-btn" id="yugiriBtn" disabled>
+            <span class="btn-icon-big">🍜</span>
+            <span class="btn-title">今だ！湯切り！</span>
+            <span class="btn-sub">00:00:00 ピッタリ！</span>
+          </button>
+        </div>
+        <div class="control-tip">※左で吹きこぼれを防ぎつつ、右で00:00:00ピッタリに湯切り！</div>
+      </section>
+    </div>
+
+    <!-- タイトル画面モーダル -->
+    <div class="overlay" id="startOverlay">
+      <div class="modal-card">
+        <div class="kohaku-line"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="modal-body">
+          <div class="hero-box">
+            <span class="hero-kicker">🎍 12月31日 23:59:38〜（約22秒）</span>
+            <h1 class="hero-title">年越しそば<br><span>0時00分ピッタリ</span><br>茹で上げチャレンジ！</h1>
+          </div>
+
+          <div class="howto-card">
+            ① 中央の<strong>特大時計</strong>を見て、<strong>00:00:00</strong>で右の「湯切り！」を押せ！<br>
+            ② 茹でている間に鍋が<strong>吹きこぼれそう</strong>になったら、左の<strong>「かき混ぜ・さし水」</strong>で防ごう！<br>
+            ③ 吹きこぼれると<strong>白い湯気で時計が見えなくなる＆減点</strong>！紅白や除夜の鐘のフェイクにも要注意！
+          </div>
+
+          <button class="primary-btn" id="startBtn" type="button">🔔 茹でスタート！（約22秒）</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 結果画面モーダル -->
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="modal-card">
+        <div class="kohaku-line"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="modal-body">
+          <div class="result-banner" id="resultBanner">
+            <div class="res-badge" id="resBadge">【神業】</div>
+            <div class="res-title" id="resTitle">令和のそば職人！</div>
+            <div class="res-soba" id="resSoba">年越しと同時に最高のコシ！</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-lbl">00:00:00 との誤差</div>
+              <div class="metric-val" id="resDiff">+0.00秒</div>
+              <div class="metric-sub" id="resStopTime">00:00:00.00</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-lbl">吹きこぼれ回数</div>
+              <div class="metric-val boil-ok" id="resBoil">0回</div>
+              <div class="metric-sub" id="resBoilSub">完璧な火加減！</div>
+            </div>
+          </div>
+
+          <div class="trap-report" id="trapReport">
+            ✨ すべての惑わしを完全スルー！
+          </div>
+
+          <button class="primary-btn" id="retryBtn" type="button">🔁 もう一度挑戦する</button>
+          <div class="share-row">
+            <button class="share-btn" id="shareResultBtn" type="button">📤 結果を共有する</button>
+            <button class="line-btn" id="lineShareBtn" type="button">💬 LINEで送る</button>
+          </div>
+          <div class="share-feedback" id="shareFeedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ===== ズーム・スクロール誤操作防止 =====
+      document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) e.preventDefault();
+      }, { passive: false });
+
+      // ===== Web Audio API =====
+      let audioCtx = null;
+      let soundEnabled = true;
+      let boilNodes = null;
+
+      function unlockAudio() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTempleBell() {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const freqs = [116, 246, 378, 535];
+        const gains = [0.22, 0.12, 0.07, 0.04];
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.985, now + 2.4);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(gains[i], now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.5 - i * 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.6);
+        });
+      }
+
+      function startBoilSound() {
+        stopBoilSound();
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const bufSize = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 340;
+        const gain = ctx.createGain();
+        gain.gain.value = 0.05;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        boilNodes = { src, gain };
+      }
+
+      function stopBoilSound() {
+        if (boilNodes) {
+          try { boilNodes.src.stop(); } catch {}
+          boilNodes = null;
+        }
+      }
+
+      function playStirSfx() {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.11);
+        g.gain.setValueAtTime(0.11, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      function playBoilOverSfx() {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const dur = 0.45;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.5));
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.26, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        src.start();
+      }
+
+      function playFakeFanfare() {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now + idx * 0.04);
+          g.gain.setValueAtTime(0.08, now + idx * 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.04);
+          osc.stop(now + 0.6);
+        });
+      }
+
+      function playDrainSfx() {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const dur = 0.34;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.38));
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 1400;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.24, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(ctx.destination);
+        src.start();
+      }
+
+      function playResultSe(isGood) {
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = isGood ? [587.33, 739.99, 880, 1174.66] : [311.13, 277.18, 233.08];
+        notes.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = isGood ? 'triangle' : 'sawtooth';
+          osc.frequency.setValueAtTime(f, now + i * 0.09);
+          g.gain.setValueAtTime(0.12, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.32);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.35);
+        });
+      }
+
+      // ===== DOM参照 =====
+      const tvFrame = document.getElementById('tvFrame');
+      const tvProg = document.getElementById('tvProg');
+      const muteBtn = document.getElementById('muteBtn');
+      const clockBox = document.getElementById('clockBox');
+      const clockText = document.getElementById('clockText');
+      const clockCover = document.getElementById('clockCover');
+      const clockHintRight = document.getElementById('clockHintRight');
+      const tvScreen = document.getElementById('tvScreen');
+      const svgKohaku = document.getElementById('svgKohaku');
+      const svgTemple = document.getElementById('svgTemple');
+      const bellOverlay = document.getElementById('bellOverlay');
+      const bellCaption = document.getElementById('bellCaption');
+      const goldFlash = document.getElementById('goldFlash');
+      const goldFlashText = document.getElementById('goldFlashText');
+      const goldFlashSub = document.getElementById('goldFlashSub');
+      const tvTelopMain = document.getElementById('tvTelopMain');
+      const tvTelopNote = document.getElementById('tvTelopNote');
+
+      const potArea = document.getElementById('potArea');
+      const boilMeterCard = document.getElementById('boilMeterCard');
+      const boilLabel = document.getElementById('boilLabel');
+      const boilCountTag = document.getElementById('boilCountTag');
+      const boilFill = document.getElementById('boilFill');
+      const potWater = document.getElementById('potWater');
+      const sobaNoodles = document.getElementById('sobaNoodles');
+      const potSfx = document.getElementById('potSfx');
+      const stirBtn = document.getElementById('stirBtn');
+      const yugiriBtn = document.getElementById('yugiriBtn');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const resultOverlay = document.getElementById('resultOverlay');
+      const resultBanner = document.getElementById('resultBanner');
+      const resBadge = document.getElementById('resBadge');
+      const resTitle = document.getElementById('resTitle');
+      const resSoba = document.getElementById('resSoba');
+      const resDiff = document.getElementById('resDiff');
+      const resStopTime = document.getElementById('resStopTime');
+      const resBoil = document.getElementById('resBoil');
+      const resBoilSub = document.getElementById('resBoilSub');
+      const trapReport = document.getElementById('trapReport');
+      const retryBtn = document.getElementById('retryBtn');
+      const shareResultBtn = document.getElementById('shareResultBtn');
+      const lineShareBtn = document.getElementById('lineShareBtn');
+      const shareFeedback = document.getElementById('shareFeedback');
+
+      // ===== ゲーム定数＆状態 =====
+      const TARGET_SEC = 22.0;   // 23:59:38.00 → 00:00:00.00
+      const MAX_OVER_SEC = 30.0;
+
+      let state = {
+        running: false,
+        startPerf: 0,
+        lastFramePerf: 0,
+        rafId: null,
+        events: [],
+        boilLevel: 15,        // 0〜100%
+        boilOverCount: 0,
+        steamBlindUntil: 0,   // elapsed秒
+        lastDistraction: '体内時計のズレ',
+        lastDistractionAt: -10,
+        lastResult: null
+      };
+
+      function buildTimeline() {
+        const events = [];
+        const early108 = Math.random() < 0.55;
+        const flashVariant = Math.floor(Math.random() * 2);
+
+        events.push({ at: 1.5, type: 'telop', prog: '紅白歌合戦クライマックス', text: '大物歌手が熱唱中！「まもなく年越しだ〜！」', note: '※まだ20秒あります', name: '紅白の煽りテロップ' });
+        events.push({ at: 4.0, type: 'bell', count: 103, name: '除夜の鐘（103回目）' });
+        events.push({ at: 7.2, type: 'telop', prog: '紅白歌合戦クライマックス', text: 'ただいま23時59分58秒…！？（※特大時計とは別）', note: '※録画映像です', name: '「録画映像」時刻フェイク' });
+        events.push({ at: 8.4, type: 'bell', count: 104, name: '除夜の鐘（104回目）' });
+
+        if (flashVariant === 0) {
+          events.push({ at: 11.4, type: 'flash', main: '結果発表〜〜！！', sub: '※まだ23時59分49秒です！', name: '「結果発表〜！」金色フラッシュ' });
+        } else {
+          events.push({ at: 11.8, type: 'flash', main: '3・2・1・ハッピーニューイヤー！', sub: '※昨年のリハーサル映像です', name: '「昨年リハーサル」ニセ年越し' });
+        }
+
+        events.push({ at: 13.6, type: 'bell', count: 105, name: '除夜の鐘・変則連打（105回目）' });
+        events.push({ at: 14.5, type: 'bell', count: 106, name: '除夜の鐘・変則連打（106回目）' });
+        events.push({ at: 15.5, type: 'telop', prog: 'ゆく年くる年・生中継', text: '速報：除夜の鐘がまさかの高速連打モードに突入！', note: 'リズムに騙されるな', name: '除夜の鐘・高速連打' });
+        events.push({ at: 16.6, type: 'bell', count: 107, name: '除夜の鐘・変則連打（107回目）' });
+
+        if (early108) {
+          events.push({ at: 20.3, type: 'bell', count: 108, name: '「除夜の鐘108回目」早鳴りフェイク' });
+          events.push({ at: 20.6, type: 'telop', prog: 'ゆく年くる年・生中継', text: '108回目！あけましておめでとう…！？（※お寺の時計が早いです）', note: '※誤差あり', name: 'お寺の時計早すぎフェイク' });
+        } else {
+          events.push({ at: 19.6, type: 'flash', main: '今だ！！年越し直前！！', sub: '※あと2秒以上あります', name: '「今だ！」直前フェイクフラッシュ' });
+          events.push({ at: 23.4, type: 'bell', count: 108, name: '「除夜の鐘108回目」遅鳴りフェイク' });
+        }
+
+        return events.map((e) => ({ ...e, fired: false }));
+      }
+
+      function formatGameTime(elapsed, withMs = false) {
+        const diffFromMidnight = elapsed - TARGET_SEC;
+        if (diffFromMidnight < 0) {
+          const secBefore = Math.abs(diffFromMidnight);
+          const totalSec = 60 - secBefore;
+          const whole = Math.floor(totalSec);
+          const ms = Math.floor((totalSec - whole) * 100);
+          const ss = String(Math.min(59, whole)).padStart(2, '0');
+          return withMs ? `23:59:${ss}.${String(ms).padStart(2, '0')}` : `23:59:${ss}`;
+        } else {
+          const whole = Math.floor(diffFromMidnight);
+          const ms = Math.floor((diffFromMidnight - whole) * 100);
+          const ss = String(whole).padStart(2, '0');
+          return withMs ? `00:00:${ss}.${String(ms).padStart(2, '0')}` : `00:00:${ss}`;
+        }
+      }
+
+      function showPotSfx(text) {
+        potSfx.textContent = text;
+        potSfx.classList.remove('pop');
+        void potSfx.offsetWidth;
+        potSfx.classList.add('pop');
+      }
+
+      // ===== 左ボタン：「かき混ぜ・さし水」処理 =====
+      let stirTimer = null;
+      function handleStir() {
+        if (!state.running) return;
+        playStirSfx();
+        state.boilLevel = Math.max(5, state.boilLevel - 34);
+
+        potArea.classList.remove('stirring', 'boiling-over');
+        void potArea.offsetWidth;
+        potArea.classList.add('stirring');
+        showPotSfx('シャッ！💧');
+
+        if (stirTimer) clearTimeout(stirTimer);
+        stirTimer = setTimeout(() => potArea.classList.remove('stirring'), 560);
+      }
+
+      // ===== 惑わしイベント実行 =====
+      let bellTimeout = null;
+      let flashTimeout = null;
+
+      function fireEvent(ev, elapsed) {
+        state.lastDistraction = ev.name;
+        state.lastDistractionAt = elapsed;
+
+        if (ev.type === 'telop') {
+          tvProg.textContent = ev.prog;
+          tvTelopMain.textContent = ev.text;
+          tvTelopNote.textContent = ev.note || '';
+          const isTemple = ev.prog.includes('ゆく年');
+          tvScreen.classList.toggle('temple-mode', isTemple);
+          svgKohaku.style.display = isTemple ? 'none' : '';
+          svgTemple.style.display = isTemple ? '' : 'none';
+        } else if (ev.type === 'bell') {
+          playTempleBell();
+          tvScreen.classList.add('temple-mode');
+          svgKohaku.style.display = 'none';
+          svgTemple.style.display = '';
+          tvProg.textContent = 'ゆく年くる年・除夜の鐘';
+
+          bellCaption.textContent = `ゴーン…（${ev.count}回目）`;
+          bellOverlay.classList.remove('ringing');
+          void bellOverlay.offsetWidth;
+          bellOverlay.classList.add('ringing');
+          tvFrame.classList.remove('shake-hard');
+          void tvFrame.offsetWidth;
+          tvFrame.classList.add('shake-hard');
+
+          if (bellTimeout) clearTimeout(bellTimeout);
+          bellTimeout = setTimeout(() => bellOverlay.classList.remove('ringing'), 1100);
+        } else if (ev.type === 'flash') {
+          playFakeFanfare();
+          goldFlashText.textContent = ev.main;
+          goldFlashSub.textContent = ev.sub;
+          goldFlash.classList.remove('fire');
+          void goldFlash.offsetWidth;
+          goldFlash.classList.add('fire');
+          tvFrame.classList.remove('shake-hard');
+          void tvFrame.offsetWidth;
+          tvFrame.classList.add('shake-hard');
+
+          if (flashTimeout) clearTimeout(flashTimeout);
+          flashTimeout = setTimeout(() => goldFlash.classList.remove('fire'), 1200);
+        }
+      }
+
+      // ===== 鍋＆吹きこぼれ危険度更新 =====
+      function updatePotAndBoil(elapsed, dt) {
+        // 危険度が時間とともに上昇（中盤〜終盤は少しスピードUP）
+        const riseRate = elapsed < 10 ? 22 : elapsed < 18 ? 27 : 31;
+        state.boilLevel += riseRate * dt;
+
+        if (state.boilLevel >= 100) {
+          // 吹きこぼれ発生！！
+          state.boilOverCount += 1;
+          state.boilLevel = 42;
+          state.steamBlindUntil = elapsed + 2.3;
+          state.lastDistraction = '鍋の吹きこぼれパニック';
+          state.lastDistractionAt = elapsed;
+
+          playBoilOverSfx();
+          potArea.classList.add('boiling-over');
+          showPotSfx('💦 吹きこぼれ！！');
+          setTimeout(() => potArea.classList.remove('boiling-over'), 1400);
+        }
+
+        const lv = Math.min(100, Math.max(0, state.boilLevel));
+        boilFill.style.width = `${lv}%`;
+        boilFill.classList.remove('mid', 'high');
+        const isDanger = lv >= 76;
+        if (isDanger) {
+          boilFill.classList.add('high');
+          boilLabel.textContent = '⚠️ 吹きこぼれる！左ボタンでかき混ぜろ！';
+        } else if (lv >= 45) {
+          boilFill.classList.add('mid');
+          boilLabel.textContent = '🔥 ぐつぐつ上昇中…そろそろかき混ぜ！';
+        } else {
+          boilLabel.textContent = '🍲 吹きこぼれ危険度：安全';
+        }
+        boilMeterCard.classList.toggle('danger', isDanger);
+        stirBtn.classList.toggle('urgent-glow', isDanger);
+        boilCountTag.textContent = `吹きこぼれ：${state.boilOverCount}回`;
+
+        // 麺の見た目変化
+        if (elapsed < 12) {
+          sobaNoodles.setAttribute('stroke', '#B8A68E');
+          sobaNoodles.setAttribute('stroke-width', '3.8');
+          potWater.setAttribute('fill', '#E0F2FE');
+        } else if (elapsed < 19.5) {
+          sobaNoodles.setAttribute('stroke', '#8B6F4E');
+          sobaNoodles.setAttribute('stroke-width', '4.4');
+          potWater.setAttribute('fill', '#E2E8F0');
+        } else if (elapsed <= 23.2) {
+          sobaNoodles.setAttribute('stroke', '#6D4C2F');
+          sobaNoodles.setAttribute('stroke-width', '4.8');
+          potWater.setAttribute('fill', '#DDD6C8');
+        } else {
+          sobaNoodles.setAttribute('stroke', '#8C7A65');
+          sobaNoodles.setAttribute('stroke-width', '6.6');
+          potWater.setAttribute('fill', '#C7BFA9');
+        }
+      }
+
+      // ===== 特大時計の妨害更新 =====
+      function updateClockDistortion(elapsed) {
+        clockBox.classList.remove('blur-light', 'blur-heavy', 'glitch', 'covered', 'steam-blind');
+
+        if (elapsed < state.steamBlindUntil) {
+          clockBox.classList.add('steam-blind');
+        }
+
+        if (elapsed < 12.0) {
+          clockText.textContent = formatGameTime(elapsed, false);
+          clockHintRight.textContent = '残り10秒から妨害あり';
+        } else if (elapsed < 15.0) {
+          clockBox.classList.add('blur-light', 'glitch');
+          clockText.textContent = formatGameTime(elapsed, false);
+          clockHintRight.textContent = '⚡ ノイズ発生中！';
+        } else if (elapsed < 18.2) {
+          clockBox.classList.add('covered');
+          clockCover.textContent = '🚨 速報：まもなく新年！（※録画）';
+          clockText.textContent = formatGameTime(elapsed, false);
+          clockHintRight.textContent = '🚨 テロップ妨害！';
+        } else {
+          clockBox.classList.add('blur-heavy', 'glitch');
+          clockText.textContent = '23:59:??';
+          clockHintRight.textContent = '🔥 最後は体内時計勝負！';
+        }
+      }
+
+      // ===== メインループ =====
+      function loop(now) {
+        if (!state.running) return;
+        const elapsed = (now - state.startPerf) / 1000;
+        const dt = Math.min(0.1, (now - state.lastFramePerf) / 1000);
+        state.lastFramePerf = now;
+
+        for (const ev of state.events) {
+          if (!ev.fired && elapsed >= ev.at) {
+            ev.fired = true;
+            fireEvent(ev, elapsed);
+          }
+        }
+
+        updatePotAndBoil(elapsed, dt);
+        updateClockDistortion(elapsed);
+
+        if (elapsed >= MAX_OVER_SEC) {
+          triggerYugiri(elapsed);
+          return;
+        }
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      // ===== 湯切り＆結果判定 =====
+      function triggerYugiri(forcedElapsed = null) {
+        if (!state.running) return;
+        state.running = false;
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+
+        const elapsed = forcedElapsed !== null ? forcedElapsed : (performance.now() - state.startPerf) / 1000;
+        const diff = elapsed - TARGET_SEC;
+
+        stopBoilSound();
+        playDrainSfx();
+        stirBtn.disabled = true;
+        yugiriBtn.disabled = true;
+        stirBtn.classList.remove('urgent-glow');
+
+        clockBox.classList.remove('blur-light', 'blur-heavy', 'glitch', 'covered', 'steam-blind');
+        clockText.textContent = formatGameTime(elapsed, true);
+        potArea.classList.add('draining');
+        showPotSfx('ザッ！！');
+
+        setTimeout(() => {
+          showResult(elapsed, diff);
+        }, 560);
+      }
+
+      function showResult(elapsed, diff) {
+        const absDiff = Math.abs(diff);
+        const sign = diff >= 0 ? '+' : '-';
+        const diffStr = `${sign}${absDiff.toFixed(2)}秒`;
+        const stopStr = formatGameTime(elapsed, true);
+        const boils = state.boilOverCount;
+
+        let badge = '';
+        let title = '';
+        let soba = '';
+        let cls = 'fail';
+        let isGood = false;
+
+        if (absDiff <= 0.10 && boils === 0) {
+          badge = '【神業】';
+          title = '令和のそば職人！';
+          soba = '年越しと同時に最高のコシ＆完璧な火加減！';
+          cls = 'god';
+          isGood = true;
+        } else if (absDiff <= 0.10 && boils > 0) {
+          badge = '【惜しい神業】';
+          title = 'タイミング神・火加減ミス！';
+          soba = '時間は完璧だが吹きこぼれでコシが惜しい！';
+          cls = 'great';
+          isGood = true;
+        } else if (absDiff <= 0.50) {
+          badge = '【大成功】';
+          title = '極上・年越しそば！';
+          soba = boils === 0 ? 'ツヤツヤで文句なしのうまさ！' : '時間はバッチリ！少し吹きこぼれが惜しい！';
+          cls = 'great';
+          isGood = true;
+        } else if (diff >= -2.0 && diff < -0.50) {
+          badge = '【早すぎ】';
+          title = 'バリカタ年越しそば';
+          soba = 'まだ除夜の鐘、鳴り終わってません';
+          cls = 'warn';
+        } else if (diff < -2.0) {
+          badge = '【フライング】';
+          title = '芯の残った生麺';
+          soba = 'テレビに騙されてフライング！';
+          cls = 'fail';
+        } else if (diff > 0.50 && diff <= 2.0) {
+          badge = '【少し遅れ】';
+          title = 'ちょい伸びそば';
+          soba = '年越してから食べることになった';
+          cls = 'warn';
+        } else {
+          badge = '【大失敗】';
+          title = 'ドロドロ雑炊そば';
+          soba = '完全に紅白に見入って年を越しました';
+          cls = 'fail';
+        }
+
+        let reportHTML = '';
+        if (isGood && boils === 0) {
+          reportHTML = `✨ <strong>完璧なマルチタスク！</strong> 吹きこぼれゼロ＆すべての惑わしを完全スルー！`;
+        } else if (isGood && boils > 0) {
+          reportHTML = `🍲 <strong>惜しい！</strong> タイミングは最高でしたが、吹きこぼれ${boils}回で麺のコシが減点されました！`;
+        } else if (diff < 0) {
+          const recent = (elapsed - state.lastDistractionAt <= 3.8) ? state.lastDistraction : '焦りによる早押し';
+          reportHTML = `👀 <strong>フライング原因</strong>：『${recent}』にまんまと惑わされた模様！`;
+        } else {
+          const recent = (elapsed - state.lastDistractionAt <= 4.5) ? state.lastDistraction : '時計のモヤ妨害＆紅白見入り';
+          reportHTML = `👀 <strong>遅れた原因</strong>：『${recent}』に気を取られて年を越してしまった！`;
+        }
+
+        state.lastResult = { badge, title, diffStr, boils };
+
+        resultBanner.className = `result-banner ${cls}`;
+        resBadge.textContent = badge;
+        resTitle.textContent = title;
+        resSoba.textContent = soba;
+        resDiff.textContent = diffStr;
+        resStopTime.textContent = stopStr;
+
+        resBoil.textContent = `${boils}回`;
+        resBoil.classList.toggle('boil-ok', boils === 0);
+        resBoilSub.textContent = boils === 0 ? '完璧な火加減！' : `コシ減点（-${boils * 15}点相当）`;
+
+        trapReport.innerHTML = reportHTML;
+        shareFeedback.textContent = '';
+
+        playResultSe(isGood);
+        resultOverlay.classList.remove('hidden');
+      }
+
+      // ===== 共有機能 =====
+      function buildShareText(includeUrl = true) {
+        const r = state.lastResult;
+        const base = `年越しそばチャレンジ結果：${r.badge} ${r.title}（誤差 ${r.diffStr} / 吹きこぼれ${r.boils}回）！ #年越しそばチャレンジ`;
+        return includeUrl ? `${base}\n${location.href}` : base;
+      }
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      }
+
+      async function handleShare() {
+        if (!state.lastResult) return;
+        const full = buildShareText(true);
+        const textOnly = buildShareText(false);
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: '年越しそば・0時00分ピッタリ茹で上げチャレンジ！',
+              text: textOnly,
+              url: location.href
+            });
+            shareFeedback.textContent = '✨ 共有しました！';
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        try {
+          await copyToClipboard(full);
+          shareFeedback.textContent = '📋 結果テキストをクリップボードにコピーしました！';
+        } catch {
+          shareFeedback.textContent = 'コピーに失敗しました。LINEボタンをお試しください。';
+        }
+      }
+
+      function handleLineShare() {
+        if (!state.lastResult) return;
+        const url = `https://line.me/R/msg/text/?${encodeURIComponent(buildShareText(true))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      // ===== ゲーム開始 =====
+      function startGame() {
+        unlockAudio();
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+
+        const now = performance.now();
+        state.running = true;
+        state.startPerf = now;
+        state.lastFramePerf = now;
+        state.events = buildTimeline();
+        state.boilLevel = 15;
+        state.boilOverCount = 0;
+        state.steamBlindUntil = 0;
+        state.lastDistraction = '紅白の煽りテロップ';
+        state.lastDistractionAt = -10;
+        state.lastResult = null;
+
+        potArea.classList.remove('draining', 'stirring', 'boiling-over');
+        clockBox.classList.remove('blur-light', 'blur-heavy', 'glitch', 'covered', 'steam-blind');
+        clockText.textContent = '23:59:38';
+        clockHintRight.textContent = '残り10秒から妨害あり';
+        tvScreen.classList.remove('temple-mode');
+        svgKohaku.style.display = '';
+        svgTemple.style.display = 'none';
+        tvProg.textContent = '紅白＆ゆく年くる年SP';
+        tvTelopMain.textContent = '年越しまであと22秒！吹きこぼれに気をつけろ！';
+        tvTelopNote.textContent = '';
+        bellOverlay.classList.remove('ringing');
+        goldFlash.classList.remove('fire');
+        boilFill.style.width = '15%';
+        boilCountTag.textContent = '吹きこぼれ：0回';
+
+        stirBtn.disabled = false;
+        yugiriBtn.disabled = false;
+        startOverlay.classList.add('hidden');
+        resultOverlay.classList.add('hidden');
+
+        startBoilSound();
+        playTempleBell();
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      // ===== イベント登録 =====
+      muteBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        muteBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        if (!soundEnabled) stopBoilSound();
+        else if (state.running) startBoilSound();
+      });
+
+      stirBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        handleStir();
+      });
+
+      yugiriBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        triggerYugiri();
+      });
+
+      startBtn.addEventListener('click', startGame);
+      retryBtn.addEventListener('click', startGame);
+      shareResultBtn.addEventListener('click', handleShare);
+      lineShareBtn.addEventListener('click', handleLineShare);
+    })();
+  </script>
+</body>
+</html>
